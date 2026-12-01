@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報製作提示詞生成器</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;font-family:Arial,"Noto Sans TC",sans-serif;color:#243447}
+header{background:#193b50;color:white;text-align:center;padding:35px 15px}
+header h1{margin:0 0 10px}
+main{max-width:850px;margin:30px auto;padding:20px}
+.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+button{background:#193b50;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:15px;margin-top:15px}
+button:hover{background:#28617e}
+.result{white-space:pre-wrap;background:#f5f7fa;padding:18px;border-radius:10px;line-height:1.8;min-height:100px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.secondary{background:#64748b}
+a{color:#d9edf7}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>生詞簡報製作提示詞生成器</h1>
+<p>AI Vocabulary Presentation Prompt Generator</p>
+<p>協助華語教師快速設計程度適切的生詞教學簡報</p>
+</header>
+
+<main>
+<div class="panel">
+<h2>一、輸入教學資料</h2>
+
+<label>生詞</label>
+<input id="word" placeholder="例如：熱鬧">
+
+<label>詞性（可自行填寫）</label>
+<input id="pos" placeholder="例如：形容詞">
+
+<label>學習者程度</label>
+<select id="level">
+<option>A1－初級</option>
+<option>A2－初級</option>
+<option>B1－中級</option>
+<option>B2－中級</option>
+<option>C1－高級</option>
+<option>C2－高級</option>
+<option>TBCL 第一級</option>
+<option>TBCL 第二級</option>
+<option>TBCL 第三級</option>
+<option>TBCL 第四級</option>
+<option>TBCL 第五級</option>
+</select>
+
+<label>母語或解釋語言</label>
+<select id="language">
+<option>英文</option>
+<option>日文</option>
+<option>韓文</option>
+<option>越南文</option>
+<option>印尼文</option>
+<option>不需要翻譯</option>
+</select>
+
+<label>教學主題或情境</label>
+<input id="scene" placeholder="例如：夜市、日常生活、購物">
+
+<label>其他教學需求</label>
+<textarea id="extra" placeholder="例如：希望搭配圖片、生活化例句、互動問答"></textarea>
+
+<button onclick="generate()">產生簡報提示詞</button>
+</div>
+
+<div class="panel">
+<h2>二、AI 簡報提示詞</h2>
+<p><small>產生後可以複製內容，貼到 ChatGPT 或其他 AI 工具。</small></p>
+<div id="result" class="result">請先輸入生詞，再按下產生按鈕。</div>
+<div class="actions">
+<button onclick="copyResult()">複製提示詞</button>
+<button class="secondary" onclick="resetForm()">重新輸入</button>
+</div>
+</div>
+
+<div class="panel">
+<h2>三、使用方式</h2>
+<p>1. 輸入想要教學的生詞。</p>
+<p>2. 選擇學生的華語程度及解釋語言。</p>
+<p>3. 輸入教學情境及其他需求。</p>
+<p>4. 按下產生提示詞。</p>
+<p>5. 複製提示詞，交給 AI 製作簡報。</p>
+</div>
+
+<p><a href="index.html">← 返回備課系統首頁</a></p>
+</main>
+
+<script>
+function generate(){
+const word=document.getElementById('word').value.trim();
+const pos=document.getElementById('pos').value.trim()||'請 AI 判斷';
+const level=document.getElementById('level').value;
+const language=document.getElementById('language').value;
+const scene=document.getElementById('scene').value.trim()||'日常生活';
+const extra=document.getElementById('extra').value.trim()||'無';
+
+if(!word){
+alert('請先輸入生詞！');
+return;
+}
+
+const prompt=`【角色】
+你是一位具有華語作為第二語言教學經驗的專業教師及簡報設計者。
+
+【教學資料】
+生詞：${word}
+詞性：${pos}
+學習者程度：${level}
+解釋語言：${language}
+教學情境：${scene}
+其他需求：${extra}
+
+【教學任務】
+請為華語學習者製作一份完整的生詞教學簡報，並遵守以下要求：
+
+1. 生詞基本介紹：提供正確的詞性、注音、漢語拼音及解釋。
+2. 詞義說明：使用符合學生程度的簡單中文解釋，並提供${language}翻譯。
+3. 生活化例句：設計三個符合學習者程度的自然例句。
+4. 情境教學：設計一個與「${scene}」有關的生活情境。
+5. 圖片建議：每個重要詞義提供適合的圖片描述，不要使用抽象或難以理解的圖片。
+6. 常見錯誤：指出學生可能產生的詞義或使用錯誤。
+7. 互動練習：設計兩題選擇題及一題造句題，並提供答案。
+8. 教學總結：整理生詞的核心意義及使用方式。
+
+【簡報設計】
+- 使用繁體中文及台灣華語。
+- 每頁內容簡潔，不要塞入過多文字。
+- 適合投影片教學。
+- 每一頁標示標題、教學內容及圖片建議。
+- 不可使用超出${level}程度太多的詞彙。
+- 不確定的詞義或翻譯應明確標示，不可自行捏造。
+
+請依照上述條件，製作一份適合華語教師直接使用的生詞教學簡報。`;
+
+document.getElementById('result').textContent=prompt;
+}
+
+function copyResult(){
+const text=document.getElementById('result').textContent;
+if(text==='請先輸入生詞，再按下產生按鈕。'){
+alert('請先產生提示詞！');
+return;
+}
+navigator.clipboard.writeText(text).then(()=>{
+alert('提示詞已複製！');
+}).catch(()=>{
+alert('複製失敗，請手動選取文字複製。');
+});
+}
+
+function resetForm(){
+document.querySelectorAll('input,textarea').forEach(x=>x.value='');
+document.getElementById('level').selectedIndex=0;
+document.getElementById('language').selectedIndex=0;
+document.getElementById('result').textContent='請先輸入生詞，再按下產生按鈕。';
+}
+</script>
+</body>
+</html>
