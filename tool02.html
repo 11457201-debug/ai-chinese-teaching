@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法簡報生成器</title>
+<style>
+body {
+  font-family: "Noto Sans TC", sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 30px 15px;
+  color: #1e293b;
+}
+.container {
+  max-width: 760px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 18px #00000012;
+}
+h1 { color: #1e3a8a; }
+p { color: #64748b; }
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 7px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+textarea { min-height: 90px; }
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d4ed8;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+#result {
+  white-space: pre-wrap;
+  background: #eff6ff;
+  padding: 18px;
+  border-radius: 8px;
+  margin-top: 20px;
+  line-height: 1.8;
+}
+a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>語法簡報生成器</h1>
+<p>輸入語法點與教學條件，快速產生華語語法教學簡報提示詞。</p>
+
+<label>語法點</label>
+<input id="grammar" placeholder="例如：想＋動詞">
+
+<label>例句</label>
+<input id="example" placeholder="例如：我想去夜市。">
+
+<label>學習者程度</label>
+<select id="level">
+<option>A1－初級</option>
+<option>A2－初級</option>
+<option>B1－中級</option>
+<option>B2－中高級</option>
+<option>C1－高級</option>
+</select>
+
+<label>教學主題／情境</label>
+<input id="scene" placeholder="例如：假日活動">
+
+<label>教學時間</label>
+<select id="time">
+<option>15 分鐘</option>
+<option>20 分鐘</option>
+<option>30 分鐘</option>
+<option>40 分鐘</option>
+</select>
+
+<label>其他需求</label>
+<textarea id="other" placeholder="例如：使用簡單中文、加入圖片和互動練習"></textarea>
+
+<button onclick="generate()">產生簡報提示詞</button>
+<button onclick="copyPrompt()">複製提示詞</button>
+<button onclick="resetForm()" style="background:#64748b">重新輸入</button>
+
+<div id="result">產生的提示詞會顯示在這裡。</div>
+
+<p><a href="index.html">← 返回系統首頁</a></p>
+</div>
+
+<script>
+function generate() {
+  const grammar = document.getElementById("grammar").value.trim();
+  const example = document.getElementById("example").value.trim();
+  const level = document.getElementById("level").value;
+  const scene = document.getElementById("scene").value.trim();
+  const time = document.getElementById("time").value;
+  const other = document.getElementById("other").value.trim();
+
+  if (!grammar || !example) {
+    alert("請至少輸入語法點和例句！");
+    return;
+  }
+
+  const prompt = `【角色】
+你是一位具有華語作為第二語言教學經驗的專業教師及簡報設計者。
+
+【教學資料】
+語法點：${grammar}
+例句：${example}
+學習者程度：${level}
+教學情境：${scene || "日常生活"}
+教學時間：${time}
+其他需求：${other || "無"}
+
+【教學任務】
+請設計一份完整的華語語法教學簡報，內容包含：
+1. 語法點介紹與簡單說明。
+2. 句型結構及使用方式。
+3. 至少三個符合學習者程度的生活化例句。
+4. 情境引導，幫助學生理解語法。
+5. 容易混淆的用法及常見錯誤。
+6. 兩題選擇題及一題造句題，並提供答案。
+7. 教學總結。
+
+【簡報設計】
+使用繁體中文及台灣華語。
+每頁內容簡潔，適合投影片教學。
+避免使用超出學生程度的詞彙。
+每頁請提供標題、教學內容及圖片建議。
+請依照以上條件，製作教師可以直接使用的完整教學簡報。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+async function copyPrompt() {
+  const result = document.getElementById("result").textContent;
+  if (!result || result === "產生的提示詞會顯示在這裡。") {
+    alert("請先產生提示詞！");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(result);
+    alert("提示詞已複製！");
+  } catch (error) {
+    alert("複製失敗，請手動選取文字並按 Ctrl+C。");
+  }
+}
+
+function resetForm() {
+  document.getElementById("grammar").value = "";
+  document.getElementById("example").value = "";
+  document.getElementById("level").selectedIndex = 0;
+  document.getElementById("scene").value = "";
+  document.getElementById("time").selectedIndex = 0;
+  document.getElementById("other").value = "";
+  document.getElementById("result").textContent = "產生的提示詞會顯示在這裡。";
+}
+</script>
+</body>
+</html>
