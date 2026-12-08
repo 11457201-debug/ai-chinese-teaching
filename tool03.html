@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞圖像生成器｜AI 華語教師備課中心</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", sans-serif;
+  background: #f3f6fa;
+  color: #243447;
+}
+
+header {
+  background: #193b50;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+header p {
+  color: #d5e4ec;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 850px;
+  margin: 35px auto;
+  padding: 0 20px;
+}
+
+.panel {
+  background: white;
+  border-radius: 15px;
+  padding: 28px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 12px #0000000c;
+  border: 1px solid #e4eaf0;
+}
+
+h2 {
+  color: #193b50;
+  margin-top: 0;
+  font-size: 21px;
+}
+
+.description {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 7px;
+  font-weight: bold;
+  color: #334155;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid #8ab9c8;
+  border-color: #287c72;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+  margin-right: 8px;
+}
+
+.primary {
+  background: #193b50;
+  color: white;
+}
+
+.secondary {
+  background: #287c72;
+  color: white;
+}
+
+.reset {
+  background: #e8edf2;
+  color: #334155;
+}
+
+button:hover {
+  opacity: 0.88;
+}
+
+#result {
+  display: none;
+}
+
+#output {
+  min-height: 360px;
+  background: #f8fafc;
+  line-height: 1.8;
+}
+
+.tip {
+  background: #edf5f5;
+  border-left: 4px solid #287c72;
+  padding: 13px 16px;
+  border-radius: 5px;
+  color: #36545b;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #8492a0;
+  font-size: 13px;
+}
+
+.back {
+  color: #287c72;
+  text-decoration: none;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>生詞圖像生成器</h1>
+  <p>AI Vocabulary Visual Teaching Generator</p>
+  <p>分析生詞特性，設計適合華語學習者的圖片與影片教學</p>
+</header>
+
+<main>
+
+  <div class="panel">
+    <h2>一、生詞教學資料</h2>
+    <p class="description">
+      請輸入想要教學的生詞，系統會依照生詞特性產生 AI 分析提示詞。
+    </p>
+
+    <label>生詞（必填）</label>
+    <input id="word" placeholder="例如：熱鬧">
+
+    <label>詞性</label>
+    <select id="part">
+      <option value="形容詞">形容詞</option>
+      <option value="動詞">動詞</option>
+      <option value="名詞">名詞</option>
+      <option value="副詞">副詞</option>
+      <option value="其他或尚未確定">其他或尚未確定</option>
+    </select>
+
+    <label>學習者程度</label>
+    <select id="level">
+      <option value="A1 初級">A1 初級</option>
+      <option value="A2 初級">A2 初級</option>
+      <option value="B1 中級">B1 中級</option>
+      <option value="B2 中高級">B2 中高級</option>
+      <option value="C1 高級">C1 高級</option>
+    </select>
+
+    <label>生詞意思或英文解釋</label>
+    <input id="meaning" placeholder="例如：lively and crowded">
+
+    <label>教學例句</label>
+    <textarea id="example" placeholder="例如：今天的夜市很熱鬧。"></textarea>
+
+    <label>教學情境</label>
+    <input id="context" placeholder="例如：夜市、餐廳、學校、日常生活">
+
+    <label>希望使用的視覺形式</label>
+    <select id="visual">
+      <option value="由 AI 自行判斷圖片或影片">由 AI 自行判斷</option>
+      <option value="單張圖片">單張圖片</option>
+      <option value="連續情境圖片">連續情境圖片</option>
+      <option value="短影片">短影片</option>
+      <option value="圖片與影片都可以">圖片與影片都可以</option>
+    </select>
+
+    <label>其他教學需求</label>
+    <textarea id="extra" placeholder="例如：使用台灣生活情境、畫面簡單、適合初級學習者。"></textarea>
+
+    <button class="primary" onclick="generatePrompt()">
+      產生 AI 分析提示詞
+    </button>
+
+    <button class="reset" onclick="resetForm()">
+      重新輸入
+    </button>
+  </div>
+
+  <div class="panel" id="result">
+    <h2>二、AI 分析提示詞</h2>
+    <p class="description">
+      複製以下提示詞，貼到 ChatGPT，即可進行生詞視覺教學分析。
+    </p>
+
+    <textarea id="output" readonly></textarea>
+
+    <button class="secondary" onclick="copyPrompt()">
+      複製提示詞
+    </button>
+
+    <div class="tip">
+      使用方式：複製提示詞後貼到 ChatGPT，AI 會先判斷生詞是否適合圖片或影片教學，再提供具體的視覺設計方案與生成提示詞。
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>三、工具使用流程</h2>
+    <p class="description">
+      ① 輸入生詞與教學資料<br>
+      ② 產生 AI 分析提示詞<br>
+      ③ 複製提示詞並貼到 ChatGPT<br>
+      ④ AI 判斷圖片或影片的適用性<br>
+      ⑤ 取得圖片或影片生成提示詞<br>
+      ⑥ 將提示詞交給圖像或影片生成工具
+    </p>
+  </div>
+
+  <p style="text-align:center">
+    <a class="back" href="index.html">← 返回備課中心首頁</a>
+  </p>
+
+</main>
+
+<footer>
+  AI Chinese Teaching Assistant © 2026
+</footer>
+
+<script>
+function generatePrompt() {
+
+  const word = document.getElementById("word").value.trim();
+
+  if (!word) {
+    alert("請先輸入生詞！");
+    return;
+  }
+
+  const part = document.getElementById("part").value;
+  const level = document.getElementById("level").value;
+  const meaning = document.getElementById("meaning").value.trim() || "請根據生詞判斷";
+  const example = document.getElementById("example").value.trim() || "請自行設計適合的例句";
+  const context = document.getElementById("context").value.trim() || "日常生活";
+  const visual = document.getElementById("visual").value;
+  const extra = document.getElementById("extra").value.trim() || "無";
+
+  const prompt = `【角色】
+你是一位具有華語作為第二語言教學經驗的專業教師、視覺教材設計者及 AI 圖像提示詞設計師。
+
+【教學資料】
+生詞：${word}
+詞性：${part}
+學習者程度：${level}
+生詞意思：${meaning}
+教學例句：${example}
+教學情境：${context}
+希望使用的視覺形式：${visual}
+其他需求：${extra}
+
+【任務一：判斷視覺教學適用性】
+請先分析這個生詞是否適合透過圖片或影片教學。
+
+請考慮：
+1. 這個詞是否具有具體、可觀察的意義？
+2. 是否能透過人物、物品、動作或生活情境呈現？
+3. 單張圖片是否足以表達詞義？
+4. 是否需要連續圖片或影片才能清楚說明？
+5. 如果是抽象詞語，是否能透過情境、人物表情或前後對比呈現？
+
+請給出以下判斷：
+- 適合使用圖片
+- 適合使用影片
+- 圖片與影片皆適合
+- 不建議單純使用圖片或影片
+
+並說明判斷理由。
+
+【任務二：設計視覺教學策略】
+根據判斷結果，提出最適合的教學方式。
+
+如果適合圖片：
+1. 說明圖片應該呈現什麼內容。
+2. 指出人物、物品、動作及場景。
+3. 說明畫面中哪些細節能幫助學生理解詞義。
+
+如果適合影片：
+1. 設計約 5 至 10 秒的短影片。
+2. 描述畫面中的人物與動作。
+3. 說明影片的開始、過程與結尾。
+4. 說明如何透過動作變化呈現詞義。
+
+如果不適合直接使用圖片或影片：
+1. 說明不適合的原因。
+2. 提出更有效的教學方式。
+3. 可以改用情境對比圖、連續圖片或對話情境。
+
+【任務三：產生 AI 圖像生成提示詞】
+如果適合圖片，請產生一段可以直接交給 AI Image Generator 使用的英文提示詞。
+
+要求：
+- 畫面內容符合生詞真正的意思。
+- 使用自然、清楚的生活情境。
+- 避免過多無關背景。
+- 人物表情與動作要容易理解。
+- 適合 ${level} 華語學習者。
+- 畫面不需要出現文字、字幕或水印。
+- 提供適合教材使用的構圖。
+
+【任務四：產生 AI 影片生成提示詞】
+如果適合影片，請產生一段可以直接交給 AI Video Generator 使用的英文提示詞。
+
+要求：
+- 影片長度約 5 至 10 秒。
+- 動作與場景清楚。
+- 畫面自然且連貫。
+- 能明確呈現生詞的意思。
+- 不需要字幕或文字。
+- 適合華語教學教材使用。
+
+【任務五：教學應用建議】
+請提供：
+1. 教師可以如何利用圖片或影片介紹生詞。
+2. 一個適合 ${level} 學習者的簡單提問。
+3. 一個學生可以進行的口語練習。
+4. 一個容易產生的理解錯誤及修正方法。
+
+【輸出格式】
+請依照以下順序清楚呈現：
+一、生詞視覺教學適用性判斷
+二、判斷理由
+三、建議的視覺教學方式
+四、AI 圖像生成提示詞（若適用）
+五、AI 影片生成提示詞（若適用）
+六、華語課堂教學應用建議
+
+請使用繁體中文說明，英文圖像與影片提示詞除外。內容要具體、容易操作，並符合華語作為第二語言的教學需求。
+
+重要：不要為了產生圖片而勉強將抽象詞語具象化。如果視覺媒介無法有效呈現詞義，請明確指出限制並提出替代教學策略。`;
+
+  document.getElementById("output").value = prompt;
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function copyPrompt() {
+
+  const output = document.getElementById("output");
+
+  if (!output.value) {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  output.select();
+  output.setSelectionRange(0, 99999);
+
+  navigator.clipboard.writeText(output.value)
+    .then(() => {
+      alert("提示詞已成功複製！請貼到 ChatGPT 使用。");
+    })
+    .catch(() => {
+      document.execCommand("copy");
+      alert("請確認提示詞是否已複製。");
+    });
+}
+
+function resetForm() {
+
+  document.getElementById("word").value = "";
+  document.getElementById("part").selectedIndex = 0;
+  document.getElementById("level").selectedIndex = 0;
+  document.getElementById("meaning").value = "";
+  document.getElementById("example").value = "";
+  document.getElementById("context").value = "";
+  document.getElementById("visual").selectedIndex = 0;
+  document.getElementById("extra").value = "";
+  document.getElementById("output").value = "";
+  document.getElementById("result").style.display = "none";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+</script>
+
+</body>
+</html>
