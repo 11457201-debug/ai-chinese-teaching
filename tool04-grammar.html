@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOL 04｜語法情境示意圖生成器</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Noto Sans TC",Arial,sans-serif;
+  background:#f3f6fa;
+  color:#263746;
+  line-height:1.7;
+}
+header{
+  background:#193b50;
+  color:white;
+  padding:28px 20px;
+  text-align:center;
+}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#d9e6ee}
+main{
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px #20304012;
+}
+h2{font-size:20px;color:#193b50;margin-top:0}
+h3{font-size:16px;color:#31566d}
+label{
+  display:block;
+  font-weight:bold;
+  margin:15px 0 6px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccd7df;
+  border-radius:8px;
+  font-size:15px;
+  font-family:inherit;
+  background:white;
+}
+textarea{min-height:85px;resize:vertical}
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 20px;
+  cursor:pointer;
+  font-size:15px;
+  font-weight:bold;
+}
+.primary{
+  background:#193b50;
+  color:white;
+  width:100%;
+  margin-top:22px;
+}
+.secondary{
+  background:#e5edf2;
+  color:#193b50;
+}
+button:hover{opacity:.85}
+.result{
+  display:none;
+  white-space:pre-wrap;
+  background:#f5f8fa;
+  border:1px solid #dce5eb;
+  padding:18px;
+  border-radius:9px;
+  overflow-wrap:anywhere;
+}
+.tag{
+  display:inline-block;
+  background:#e7f0f5;
+  color:#193b50;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:13px;
+  margin-bottom:10px;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+.actions button{flex:1}
+.hint{color:#70808b;font-size:13px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#71808a;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>TOOL 04｜語法情境示意圖生成器</h1>
+  <p>AI 輔助華語教學・語法視覺教材設計</p>
+</header>
+
+<main>
+
+<section class="card">
+  <span class="tag">STEP 01</span>
+  <h2>輸入語法教學資料</h2>
+  <p>請輸入想要教學的華語語法，系統會幫你整理成 AI 教學分析提示詞。</p>
+
+  <label>語法點 *</label>
+  <input id="grammar" placeholder="例如：想＋動詞">
+
+  <label>教學例句 *</label>
+  <textarea id="example" placeholder="例如：我想去夜市。"></textarea>
+
+  <label>學習者程度</label>
+  <select id="level">
+    <option>A1 初級</option>
+    <option>A2 初級</option>
+    <option>B1 中級</option>
+    <option>B2 中高級</option>
+    <option>C1 高級</option>
+  </select>
+
+  <label>教學情境</label>
+  <select id="scene">
+    <option>日常生活</option>
+    <option>飲食與點餐</option>
+    <option>購物與消費</option>
+    <option>假日活動</option>
+    <option>學校生活</option>
+    <option>工作情境</option>
+    <option>交通與旅遊</option>
+    <option>其他</option>
+  </select>
+
+  <label>預計教學時間</label>
+  <select id="duration">
+    <option>10 分鐘</option>
+    <option selected>15 分鐘</option>
+    <option>20 分鐘</option>
+    <option>30 分鐘</option>
+  </select>
+
+  <label>希望使用的視覺形式</label>
+  <select id="visual">
+    <option>由 AI 自行判斷圖片或影片</option>
+    <option>優先使用圖片</option>
+    <option>優先使用影片</option>
+    <option>圖片與影片皆可</option>
+  </select>
+
+  <label>其他教學需求</label>
+  <textarea id="extra" placeholder="例如：使用簡單中文、加入生活情境、避免太複雜的畫面。"></textarea>
+
+  <button class="primary" onclick="generate()">產生語法教學提示詞</button>
+  <p class="hint">＊語法點與教學例句為必填欄位。</p>
+</section>
+
+<section class="card" id="outputSection" style="display:none">
+  <span class="tag">STEP 02</span>
+  <h2>AI 語法教學分析提示詞</h2>
+  <p>以下內容可以直接複製到 ChatGPT，請 AI 進行完整分析。</p>
+  <div class="result" id="result"></div>
+  <div class="actions">
+    <button class="primary" onclick="copyPrompt()">複製完整提示詞</button>
+    <button class="secondary" onclick="resetForm()">重新輸入</button>
+  </div>
+  <p id="copyStatus" class="hint"></p>
+</section>
+
+<section class="card">
+  <span class="tag">STEP 03</span>
+  <h2>使用方式</h2>
+  <p>① 輸入語法點與教學例句。</p>
+  <p>② 選擇學生程度與教學情境。</p>
+  <p>③ 按下「產生語法教學提示詞」。</p>
+  <p>④ 複製提示詞並貼到 ChatGPT。</p>
+  <p>⑤ 由 AI 分析圖片或影片是否適合呈現該語法。</p>
+</section>
+
+</main>
+
+<footer>
+AI 華語教師備課中心｜TOOL 04
+</footer>
+
+<script>
+let finalPrompt = "";
+
+function generate(){
+  const grammar = document.getElementById("grammar").value.trim();
+  const example = document.getElementById("example").value.trim();
+
+  if(!grammar || !example){
+    alert("請先輸入語法點與教學例句！");
+    return;
+  }
+
+  const level = document.getElementById("level").value;
+  const scene = document.getElementById("scene").value;
+  const duration = document.getElementById("duration").value;
+  const visual = document.getElementById("visual").value;
+  const extra = document.getElementById("extra").value.trim() || "無";
+
+  finalPrompt = `【角色】
+你是一位具有華語作為第二語言教學經驗的專業教師、視覺教材設計者及 AI 提示詞設計師。
+
+【教學資料】
+語法點：${grammar}
+教學例句：${example}
+學習者程度：${level}
+教學情境：${scene}
+教學時間：${duration}
+視覺形式：${visual}
+其他需求：${extra}
+
+【任務一：語法分析】
+請先分析這個語法點：
+1. 說明語法的基本意思與使用情境。
+2. 分析例句的結構與語法功能。
+3. 判斷此語法是否適合透過圖片或影片教學。
+4. 說明單張圖片是否足以呈現語法意思。
+5. 如果需要動作變化或時間順序，請說明是否需要影片。
+6. 如果圖片與影片都不適合，請提出其他教學方式。
+
+【任務二：視覺教學適用性判斷】
+請從以下四種結果中選擇：
+A. 適合使用圖片
+B. 適合使用影片
+C. 圖片與影片皆適合
+D. 不建議單純使用圖片或影片
+
+請提供明確的判斷理由，不要為了產生圖片而勉強具象化語法。
+
+【任務三：設計視覺教學策略】
+如果適合圖片：
+1. 描述畫面中的人物、物品、動作與場景。
+2. 說明圖片如何呈現語法結構。
+3. 必要時使用前後對比圖或分格圖片。
+
+如果適合影片：
+1. 設計5至10秒的短影片。
+2. 描述影片開始、過程與結尾。
+3. 說明人物動作如何呈現語法意思。
+4. 確保畫面連續且容易理解。
+
+如果不適合：
+提出情境對話、時間軸、前後對比或其他教學策略。
+
+【任務四：產生 AI 圖像提示詞】
+如果適合圖片，請提供一段可直接使用的英文 Image Generator Prompt。
+
+要求：
+1. 畫面符合語法真正的意思。
+2. 使用自然的生活情境。
+3. 人物動作清楚且容易辨認。
+4. 適合${level}華語學習者。
+5. 不需要文字、字幕或水印。
+6. 適合數位教材使用。
+
+【任務五：產生 AI 影片提示詞】
+如果適合影片，請提供一段可直接使用的英文 Video Generator Prompt。
+
+要求：
+1. 影片長度5至10秒。
+2. 描述開始、過程及結尾。
+3. 動作自然且連貫。
+4. 能清楚呈現目標語法。
+5. 不需要字幕或文字。
+
+【任務六：華語課堂教學應用】
+請提供：
+1. 教師如何使用視覺教材介紹語法。
+2. 三個適合${level}學習者的例句。
+3. 一個簡單的理解問題。
+4. 一個學生可以進行的口語練習。
+5. 一個常見錯誤及修正方法。
+6. ${duration}的簡易教學流程。
+
+【輸出格式】
+一、語法分析
+二、視覺教學適用性判斷
+三、視覺教學策略
+四、AI 圖像生成提示詞（若適用）
+五、AI 影片生成提示詞（若適用）
+六、華語課堂教學應用
+
+請使用繁體中文說明，英文提示詞除外。
+內容必須具體、正確，符合華語作為第二語言的教學需求。`;
+
+  document.getElementById("result").textContent = finalPrompt;
+  document.getElementById("outputSection").style.display = "block";
+  document.getElementById("copyStatus").textContent = "";
+  document.getElementById("outputSection").scrollIntoView({behavior:"smooth"});
+}
+
+async function copyPrompt(){
+  try{
+    await navigator.clipboard.writeText(finalPrompt);
+    document.getElementById("copyStatus").textContent = "✓ 已成功複製！可以貼到 ChatGPT 使用。";
+  }catch(e){
+    const area = document.createElement("textarea");
+    area.value = finalPrompt;
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+    document.getElementById("copyStatus").textContent = "✓ 已複製提示詞！";
+  }
+}
+
+function resetForm(){
+  document.getElementById("grammar").value = "";
+  document.getElementById("example").value = "";
+  document.getElementById("extra").value = "";
+  document.getElementById("outputSection").style.display = "none";
+  document.getElementById("copyStatus").textContent = "";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
