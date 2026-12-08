@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOL 05｜Information Gap 工作單生成器</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", sans-serif;
+  background: #f3f6fa;
+  color: #263746;
+}
+
+header {
+  background: #193b50;
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 { margin: 0 0 8px; font-size: 25px; }
+header p { margin: 0; color: #dce8ef; }
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.06);
+}
+
+h2 {
+  color: #193b50;
+  font-size: 20px;
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 17px 0 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd6df;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+}
+
+textarea { min-height: 85px; resize: vertical; }
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+}
+
+.primary {
+  background: #193b50;
+  color: white;
+  width: 100%;
+}
+
+.secondary {
+  background: #e6eef3;
+  color: #193b50;
+}
+
+button:hover { opacity: .88; }
+
+.output {
+  display: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f7f9fb;
+  border: 1px solid #dce4ea;
+  border-radius: 9px;
+  padding: 18px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+.hint {
+  color: #647787;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.tag {
+  display: inline-block;
+  background: #e7eff4;
+  color: #193b50;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #71808b;
+  font-size: 13px;
+  padding: 25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Information Gap 工作單生成器</h1>
+  <p>AI 華語教師備課中心｜TOOL 05</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <span class="tag">TOOL 05</span>
+    <h2>一、設定教學條件</h2>
+    <p class="hint">
+      請輸入課程主題與教學需求，系統將協助產生 Information Gap 教學提示詞。
+    </p>
+
+    <label for="topic">教學主題</label>
+    <input id="topic" placeholder="例如：餐廳點餐、台灣旅遊、辦桌文化">
+
+    <label for="level">學習者程度</label>
+    <select id="level">
+      <option value="A1 初級">A1 初級</option>
+      <option value="A2 初級">A2 初級</option>
+      <option value="B1 中級">B1 中級</option>
+      <option value="B2 中高級">B2 中高級</option>
+      <option value="C1 高級">C1 高級</option>
+    </select>
+
+    <label for="situation">教學情境</label>
+    <input id="situation" placeholder="例如：兩位學生在餐廳討論要點什麼">
+
+    <label for="vocabulary">指定生詞</label>
+    <textarea id="vocabulary" placeholder="例如：菜單、推薦、便宜、好吃、點餐"></textarea>
+
+    <label for="grammar">指定語法或句型</label>
+    <textarea id="grammar" placeholder="例如：想＋動詞、可以＋動詞、請問……"></textarea>
+
+    <label for="taskType">工作單活動類型</label>
+    <select id="taskType">
+      <option value="表格資訊填空">表格資訊填空</option>
+      <option value="人物資料交換">人物資料交換</option>
+      <option value="時間表與行程安排">時間表與行程安排</option>
+      <option value="地圖與地點資訊交換">地圖與地點資訊交換</option>
+      <option value="購物或點餐任務">購物或點餐任務</option>
+      <option value="綜合型資訊落差活動">綜合型資訊落差活動</option>
+    </select>
+
+    <label for="questions">資訊交換題數</label>
+    <select id="questions">
+      <option value="3 題">3 題</option>
+      <option value="5 題" selected>5 題</option>
+      <option value="8 題">8 題</option>
+      <option value="10 題">10 題</option>
+    </select>
+
+    <label for="duration">教學時間</label>
+    <select id="duration">
+      <option value="10 分鐘">10 分鐘</option>
+      <option value="15 分鐘" selected>15 分鐘</option>
+      <option value="20 分鐘">20 分鐘</option>
+      <option value="30 分鐘">30 分鐘</option>
+    </select>
+
+    <label for="extra">其他需求</label>
+    <textarea id="extra" placeholder="例如：使用繁體中文、加入圖片建議、句子簡單自然"></textarea>
+
+    <button class="primary" onclick="generatePrompt()">產生 Information Gap 提示詞</button>
+  </div>
+
+  <div class="card">
+    <h2>二、產生的 AI 提示詞</h2>
+    <p class="hint">
+      產生後，請複製完整提示詞，再貼到 ChatGPT，生成實際的 A、B 版工作單。
+    </p>
+
+    <div id="output" class="output"></div>
+
+    <button class="secondary" id="copyBtn" onclick="copyPrompt()" style="display:none;">
+      複製完整提示詞
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>三、Information Gap 教學原則</h2>
+    <p>
+      Information Gap 是透過資訊差異促進溝通的教學活動。
+      學生 A 和學生 B 分別持有不同資訊，必須透過提問、回答與聆聽，
+      才能共同完成任務。
+    </p>
+    <p><strong>設計時應注意：</strong></p>
+    <ul>
+      <li>A、B 兩份工作單必須具有不同資訊。</li>
+      <li>雙方都不能直接看到對方缺少的答案。</li>
+      <li>學生必須使用目標生詞或語法進行溝通。</li>
+      <li>教師需要有完整答案，方便檢查學習成果。</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  AI 華語教師備課中心｜TOOL 05 Information Gap 工作單生成器
+</footer>
+
+<script>
+function generatePrompt() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const situation = document.getElementById("situation").value.trim();
+  const vocabulary = document.getElementById("vocabulary").value.trim();
+  const grammar = document.getElementById("grammar").value.trim();
+  const taskType = document.getElementById("taskType").value;
+  const questions = document.getElementById("questions").value;
+  const duration = document.getElementById("duration").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!topic) {
+    alert("請先輸入教學主題！");
+    document.getElementById("topic").focus();
+    return;
+  }
+
+  const prompt = `【角色】
+你是一位具有華語作為第二語言教學經驗的專業教師與教材設計者，熟悉 Information Gap（資訊落差）教學法。
+
+【教學條件】
+教學主題：${topic}
+學習者程度：${level}
+教學情境：${situation || "請依照主題設計合適情境"}
+指定生詞：${vocabulary || "請依照學習者程度選擇適合的生詞"}
+指定語法或句型：${grammar || "請依照學習者程度設計適合的句型"}
+活動類型：${taskType}
+資訊交換題數：${questions}
+教學時間：${duration}
+其他需求：${extra || "無"}
+
+【設計任務】
+請設計一份完整的 Information Gap 資訊落差教學活動，並遵守以下要求：
+
+一、教學目標
+1. 說明本活動的語言學習目標。
+2. 說明學生需要完成的溝通任務。
+3. 列出本活動需要練習的生詞與句型。
+
+二、學生 A 版工作單
+1. 提供學生 A 的任務說明。
+2. 提供學生 A 專屬的資訊表格或任務內容。
+3. 保留學生 A 不知道、必須向學生 B 詢問的資訊。
+4. 提供可以使用的提問句型。
+
+三、學生 B 版工作單
+1. 提供學生 B 的任務說明。
+2. 提供學生 B 專屬的資訊表格或任務內容。
+3. 保留學生 B 不知道、必須向學生 A 詢問的資訊。
+4. 提供可以使用的回答句型。
+
+四、教師版答案
+1. 提供 A、B 兩份工作單的完整資訊。
+2. 提供所有題目的正確答案。
+3. 提供教師檢查學生任務完成情況的方式。
+
+五、教學流程
+請依照以下順序設計：
+1. 暖身與情境引導。
+2. 教師說明活動規則。
+3. 學生 A、B 兩人進行資訊交換。
+4. 學生共同完成任務。
+5. 教師公布答案並進行回饋。
+
+六、設計品質要求
+1. A、B 兩份工作單必須有真正的資訊落差。
+2. 不可以讓 A 版直接看到 B 版缺少的答案，也不可以讓 B 版直接看到 A 版缺少的答案。
+3. A、B 雙方都必須提供對方需要的資訊，才能完成任務。
+4. 資訊交換題目共${questions}，內容必須清楚且有合理答案。
+5. 生詞、語法與任務難度必須符合${level}程度。
+6. 使用自然、正確的繁體中文與台灣華語。
+7. 不要只提供活動構想，必須實際寫出可以列印使用的 A、B 版工作單。
+8. 工作單應有清楚的標題、學生姓名欄、任務說明及作答空格。
+9. 教師版答案必須與 A、B 版工作單內容完全一致。
+
+請依照以上條件，直接產生完整且可實際使用的教學材料。`;
+
+  document.getElementById("output").textContent = prompt;
+  document.getElementById("output").style.display = "block";
+  document.getElementById("copyBtn").style.display = "inline-block";
+  document.getElementById("output").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function copyPrompt() {
+  const text = document.getElementById("output").textContent;
+  if (!text) return;
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      alert("已成功複製！請貼到 ChatGPT 使用。");
+    }).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand("copy");
+    alert("已成功複製！請貼到 ChatGPT 使用。");
+  } catch (error) {
+    alert("複製失敗，請手動選取提示詞複製。");
+  }
+  document.body.removeChild(area);
+}
+</script>
+
+</body>
+</html>
