@@ -7,151 +7,139 @@
 <title>生詞圖像生成器｜AI 華語教師備課中心</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Noto Sans TC",sans-serif;
+  background:#f3f6fa;
+  color:#243447;
+  line-height:1.7;
 }
 
-body {
-  margin: 0;
-  font-family: "Noto Sans TC", sans-serif;
-  background: #f3f6fa;
-  color: #243447;
+header{
+  background:#193b50;
+  color:white;
+  padding:35px 20px;
+  text-align:center;
 }
 
-header {
-  background: #193b50;
-  color: white;
-  padding: 40px 20px;
-  text-align: center;
+header h1{margin:0 0 10px;font-size:29px}
+header p{color:#d5e4ec;margin:5px}
+
+main{
+  max-width:900px;
+  margin:30px auto;
+  padding:0 18px;
 }
 
-header h1 {
-  margin: 0 0 12px;
-  font-size: 30px;
+.panel{
+  background:white;
+  border-radius:15px;
+  padding:26px;
+  margin-bottom:22px;
+  box-shadow:0 3px 12px #0000000c;
+  border:1px solid #e4eaf0;
 }
 
-header p {
-  color: #d5e4ec;
-  line-height: 1.7;
+h2{color:#193b50;margin-top:0;font-size:21px}
+
+.description{
+  color:#64748b;
+  font-size:14px;
+  line-height:1.8;
 }
 
-main {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 0 20px;
+label{
+  display:block;
+  margin:17px 0 7px;
+  font-weight:bold;
+  color:#334155;
 }
 
-.panel {
-  background: white;
-  border-radius: 15px;
-  padding: 28px;
-  margin-bottom: 22px;
-  box-shadow: 0 3px 12px #0000000c;
-  border: 1px solid #e4eaf0;
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+  font-family:inherit;
+  background:white;
 }
 
-h2 {
-  color: #193b50;
-  margin-top: 0;
-  font-size: 21px;
+textarea{
+  min-height:90px;
+  resize:vertical;
+  line-height:1.7;
 }
 
-.description {
-  color: #64748b;
-  line-height: 1.8;
-  font-size: 14px;
+input:focus,select:focus,textarea:focus{
+  outline:2px solid #8ab9c8;
+  border-color:#287c72;
 }
 
-label {
-  display: block;
-  margin: 17px 0 7px;
-  font-weight: bold;
-  color: #334155;
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 20px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:17px;
+  margin-right:7px;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 15px;
-  font-family: inherit;
-  background: white;
+.primary{background:#193b50;color:white}
+.secondary{background:#287c72;color:white}
+.reset{background:#e8edf2;color:#334155}
+
+button:hover{opacity:.88}
+
+#result{display:none}
+
+#output{
+  min-height:420px;
+  background:#f8fafc;
+  line-height:1.8;
+  font-size:14px;
 }
 
-textarea {
-  min-height: 90px;
-  resize: vertical;
-  line-height: 1.7;
+.tip{
+  background:#edf5f5;
+  border-left:4px solid #287c72;
+  padding:13px 16px;
+  border-radius:5px;
+  color:#36545b;
+  line-height:1.8;
+  font-size:14px;
+  margin-top:18px;
 }
 
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid #8ab9c8;
-  border-color: #287c72;
+.notice{
+  background:#fff8e8;
+  border-left:4px solid #d6a84b;
+  padding:13px 16px;
+  border-radius:5px;
+  font-size:14px;
+  margin-top:15px;
 }
 
-button {
-  border: none;
-  border-radius: 8px;
-  padding: 13px 20px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 18px;
-  margin-right: 8px;
+.back{
+  color:#287c72;
+  text-decoration:none;
+  font-weight:bold;
 }
 
-.primary {
-  background: #193b50;
-  color: white;
+footer{
+  text-align:center;
+  padding:30px;
+  color:#8492a0;
+  font-size:13px;
 }
 
-.secondary {
-  background: #287c72;
-  color: white;
-}
-
-.reset {
-  background: #e8edf2;
-  color: #334155;
-}
-
-button:hover {
-  opacity: 0.88;
-}
-
-#result {
-  display: none;
-}
-
-#output {
-  min-height: 360px;
-  background: #f8fafc;
-  line-height: 1.8;
-}
-
-.tip {
-  background: #edf5f5;
-  border-left: 4px solid #287c72;
-  padding: 13px 16px;
-  border-radius: 5px;
-  color: #36545b;
-  line-height: 1.8;
-  font-size: 14px;
-  margin-top: 18px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #8492a0;
-  font-size: 13px;
-}
-
-.back {
-  color: #287c72;
-  text-decoration: none;
-  font-weight: bold;
+@media(max-width:600px){
+  .panel{padding:19px}
+  header h1{font-size:24px}
 }
 </style>
 </head>
@@ -161,266 +149,440 @@ footer {
 <header>
   <h1>生詞圖像生成器</h1>
   <p>AI Vocabulary Visual Teaching Generator</p>
-  <p>分析生詞特性，設計適合華語學習者的圖片與影片教學</p>
+  <p>分析生詞特性，設計適合華語學習者的圖片與影片教材</p>
 </header>
 
 <main>
 
-  <div class="panel">
-    <h2>一、生詞教學資料</h2>
-    <p class="description">
-      請輸入想要教學的生詞，系統會依照生詞特性產生 AI 分析提示詞。
-    </p>
+<div class="panel">
+<h2>一、生詞教學資料</h2>
 
-    <label>生詞（必填）</label>
-    <input id="word" placeholder="例如：熱鬧">
+<p class="description">
+輸入生詞及教學條件，讓 AI 分析詞義、判斷視覺媒介，並產生可用於 AI 圖像或影片生成工具的提示詞。
+</p>
 
-    <label>詞性</label>
-    <select id="part">
-      <option value="形容詞">形容詞</option>
-      <option value="動詞">動詞</option>
-      <option value="名詞">名詞</option>
-      <option value="副詞">副詞</option>
-      <option value="其他或尚未確定">其他或尚未確定</option>
-    </select>
+<label>生詞（必填）</label>
+<input id="word" placeholder="例如：熱鬧">
 
-    <label>學習者程度</label>
-    <select id="level">
-      <option value="A1 初級">A1 初級</option>
-      <option value="A2 初級">A2 初級</option>
-      <option value="B1 中級">B1 中級</option>
-      <option value="B2 中高級">B2 中高級</option>
-      <option value="C1 高級">C1 高級</option>
-    </select>
+<label>詞性</label>
+<select id="part">
+<option value="形容詞">形容詞</option>
+<option value="動詞">動詞</option>
+<option value="名詞">名詞</option>
+<option value="副詞">副詞</option>
+<option value="其他或尚未確定">其他或尚未確定</option>
+</select>
 
-    <label>生詞意思或英文解釋</label>
-    <input id="meaning" placeholder="例如：lively and crowded">
+<label>學習者程度</label>
+<select id="level">
+<option value="TBCL 第一級">TBCL 第一級</option>
+<option value="TBCL 第二級">TBCL 第二級</option>
+<option value="TBCL 第三級">TBCL 第三級</option>
+<option value="TBCL 第四級">TBCL 第四級</option>
+<option value="TBCL 第五級">TBCL 第五級</option>
+<option value="TBCL 第六級">TBCL 第六級</option>
+<option value="A1 初級（CEFR）">A1 初級（CEFR）</option>
+<option value="A2 初級（CEFR）">A2 初級（CEFR）</option>
+<option value="B1 中級（CEFR）">B1 中級（CEFR）</option>
+<option value="B2 中高級（CEFR）">B2 中高級（CEFR）</option>
+<option value="C1 高級（CEFR）">C1 高級（CEFR）</option>
+<option value="C2 高級（CEFR）">C2 高級（CEFR）</option>
+<option value="教師自行指定程度">教師自行指定程度</option>
+</select>
 
-    <label>教學例句</label>
-    <textarea id="example" placeholder="例如：今天的夜市很熱鬧。"></textarea>
+<label>生詞意思或英文解釋</label>
+<input id="meaning" placeholder="例如：lively and crowded">
 
-    <label>教學情境</label>
-    <input id="context" placeholder="例如：夜市、餐廳、學校、日常生活">
+<label>教學例句</label>
+<textarea id="example" placeholder="例如：今天的夜市很熱鬧。"></textarea>
 
-    <label>希望使用的視覺形式</label>
-    <select id="visual">
-      <option value="由 AI 自行判斷圖片或影片">由 AI 自行判斷</option>
-      <option value="單張圖片">單張圖片</option>
-      <option value="連續情境圖片">連續情境圖片</option>
-      <option value="短影片">短影片</option>
-      <option value="圖片與影片都可以">圖片與影片都可以</option>
-    </select>
+<label>教學情境</label>
+<input id="context" placeholder="例如：夜市、餐廳、學校、日常生活">
 
-    <label>其他教學需求</label>
-    <textarea id="extra" placeholder="例如：使用台灣生活情境、畫面簡單、適合初級學習者。"></textarea>
+<label>希望使用的視覺形式</label>
+<select id="visual">
+<option value="由 AI 自行判斷">由 AI 自行判斷</option>
+<option value="單張圖片">單張圖片</option>
+<option value="連續情境圖片">連續情境圖片</option>
+<option value="短影片">短影片</option>
+<option value="圖片與影片都可以">圖片與影片都可以</option>
+</select>
 
-    <button class="primary" onclick="generatePrompt()">
-      產生 AI 分析提示詞
-    </button>
+<label>其他教學需求</label>
+<textarea id="extra" placeholder="例如：使用台灣生活情境、畫面簡單、適合初級學習者。"></textarea>
 
-    <button class="reset" onclick="resetForm()">
-      重新輸入
-    </button>
-  </div>
+<button class="primary" onclick="generatePrompt()">
+產生升級版 AI 分析提示詞
+</button>
 
-  <div class="panel" id="result">
-    <h2>二、AI 分析提示詞</h2>
-    <p class="description">
-      複製以下提示詞，貼到 ChatGPT，即可進行生詞視覺教學分析。
-    </p>
+<button class="reset" onclick="resetForm()">
+重新輸入
+</button>
 
-    <textarea id="output" readonly></textarea>
+<div class="notice">
+<strong>教學提醒：</strong>
+圖片與影片只是教學媒介，不是所有生詞都適合視覺化。抽象詞語可能更適合透過對話、情境比較或例句教學。
+</div>
 
-    <button class="secondary" onclick="copyPrompt()">
-      複製提示詞
-    </button>
+</div>
 
-    <div class="tip">
-      使用方式：複製提示詞後貼到 ChatGPT，AI 會先判斷生詞是否適合圖片或影片教學，再提供具體的視覺設計方案與生成提示詞。
-    </div>
-  </div>
 
-  <div class="panel">
-    <h2>三、工具使用流程</h2>
-    <p class="description">
-      ① 輸入生詞與教學資料<br>
-      ② 產生 AI 分析提示詞<br>
-      ③ 複製提示詞並貼到 ChatGPT<br>
-      ④ AI 判斷圖片或影片的適用性<br>
-      ⑤ 取得圖片或影片生成提示詞<br>
-      ⑥ 將提示詞交給圖像或影片生成工具
-    </p>
-  </div>
+<div class="panel" id="result">
+<h2>二、AI 分析提示詞</h2>
 
-  <p style="text-align:center">
-    <a class="back" href="index.html">← 返回備課中心首頁</a>
-  </p>
+<p class="description">
+複製以下提示詞，貼到 ChatGPT，進行生詞視覺教學分析。
+</p>
+
+<textarea id="output" readonly></textarea>
+
+<button class="secondary" onclick="copyPrompt()">
+複製提示詞
+</button>
+
+<div class="tip">
+AI 會先分析生詞的詞義及視覺適用性，再決定使用圖片、連續圖片、影片或其他教學方式。
+</div>
+</div>
+
+
+<div class="panel">
+<h2>三、工具使用流程</h2>
+
+<p class="description">
+① 輸入生詞及教學資料<br>
+② 選擇學習者程度與視覺形式<br>
+③ 產生 AI 分析提示詞<br>
+④ 複製提示詞並貼到 ChatGPT<br>
+⑤ AI 判斷圖片或影片的適用性<br>
+⑥ 取得圖像或影片生成提示詞<br>
+⑦ 將提示詞交給 AI 圖像或影片工具
+</p>
+</div>
+
+
+<div class="panel">
+<h2>四、教師教材品質檢核</h2>
+
+<p class="description">
+產生圖片或影片後，教師應確認畫面是否真正呈現生詞意思，而不是只有畫面漂亮。
+</p>
+
+<p>□ 圖片是否符合生詞的正確詞義</p>
+<p>□ 人物、物品及動作是否清楚</p>
+<p>□ 畫面是否符合教學例句</p>
+<p>□ 圖片是否容易讓學生理解</p>
+<p>□ 是否避免不必要的視覺干擾</p>
+<p>□ 是否符合學習者程度</p>
+<p>□ 是否符合臺灣生活情境</p>
+<p>□ 是否有其他可能造成誤解的畫面</p>
+</div>
+
+
+<p style="text-align:center">
+<a class="back" href="index.html">← 返回備課中心首頁</a>
+</p>
 
 </main>
 
 <footer>
-  AI Chinese Teaching Assistant © 2026
+AI Chinese Teaching Assistant © 2026
 </footer>
 
+
 <script>
-function generatePrompt() {
 
-  const word = document.getElementById("word").value.trim();
+function generatePrompt(){
 
-  if (!word) {
-    alert("請先輸入生詞！");
-    return;
-  }
+const word=document.getElementById("word").value.trim();
 
-  const part = document.getElementById("part").value;
-  const level = document.getElementById("level").value;
-  const meaning = document.getElementById("meaning").value.trim() || "請根據生詞判斷";
-  const example = document.getElementById("example").value.trim() || "請自行設計適合的例句";
-  const context = document.getElementById("context").value.trim() || "日常生活";
-  const visual = document.getElementById("visual").value;
-  const extra = document.getElementById("extra").value.trim() || "無";
+if(!word){
+alert("請先輸入生詞！");
+return;
+}
 
-  const prompt = `【角色】
-你是一位具有華語作為第二語言教學經驗的專業教師、視覺教材設計者及 AI 圖像提示詞設計師。
+const part=document.getElementById("part").value;
+const level=document.getElementById("level").value;
+const meaning=document.getElementById("meaning").value.trim()||"請先分析生詞意思";
+const example=document.getElementById("example").value.trim()||"請自行設計適合的例句";
+const context=document.getElementById("context").value.trim()||"日常生活";
+const visual=document.getElementById("visual").value;
+const extra=document.getElementById("extra").value.trim()||"無";
 
-【教學資料】
+const prompt=`【角色設定】
+
+你是一位具有華語作為第二語言教學經驗的專業教師、視覺教材設計者、語言分析者及 AI 圖像提示詞設計師。
+
+你的任務不是單純為每個生詞製作圖片，而是判斷視覺媒介是否真的能幫助學生理解詞義。
+
+【一、教學基本資料】
+
 生詞：${word}
 詞性：${part}
 學習者程度：${level}
-生詞意思：${meaning}
+生詞意思或英文解釋：${meaning}
 教學例句：${example}
 教學情境：${context}
 希望使用的視覺形式：${visual}
-其他需求：${extra}
+其他教學需求：${extra}
 
-【任務一：判斷視覺教學適用性】
-請先分析這個生詞是否適合透過圖片或影片教學。
+【二、生詞語言分析】
 
-請考慮：
-1. 這個詞是否具有具體、可觀察的意義？
-2. 是否能透過人物、物品、動作或生活情境呈現？
-3. 單張圖片是否足以表達詞義？
-4. 是否需要連續圖片或影片才能清楚說明？
-5. 如果是抽象詞語，是否能透過情境、人物表情或前後對比呈現？
+請先分析生詞本身：
 
-請給出以下判斷：
-- 適合使用圖片
-- 適合使用影片
+1. 說明生詞的核心詞義。
+2. 分析詞性是否合理。
+3. 判斷它屬於具體詞、抽象詞、動作詞、情緒詞、狀態詞或其他類型。
+4. 說明這個詞能否透過人物、物品、動作或情境呈現。
+5. 分析教學例句是否自然、正確。
+6. 如果有多種詞義，請先說明本次教學要呈現哪一個意思。
+7. 不可以將不同詞義混在同一張圖片中。
+
+如果教師提供的詞義或詞性有疑問，請先指出，不可直接假設教師提供的資料一定正確。
+
+【三、學習者程度檢核】
+
+請依照${level}分析：
+
+1. 圖片中的人物、物品及場景是否容易理解。
+2. 是否使用學生可能不熟悉的文化背景。
+3. 圖片是否能讓學生不依賴複雜文字也理解詞義。
+4. 是否需要教師先解釋其他生詞。
+5. 提供適合該程度的簡單教學說明。
+
+如果使用 TBCL，請注意 TBCL 是獨立的能力基準，不可直接將它與 CEFR、TOCFL 或 HSK 級別視為相同。
+
+如果無法查證官方詞彙分級，請標示「尚待查證」，不可自行編造。
+
+【四、視覺媒介適用性判斷】
+
+請比較以下媒介：
+
+A. 單張圖片
+適合呈現具體物品、人物、地點、外觀及明確狀態。
+
+B. 連續情境圖片
+適合呈現事件順序、動作過程、前後變化及故事情境。
+
+C. 短影片
+適合呈現動作、速度、持續過程、互動及動態變化。
+
+D. 非視覺教學方式
+適合某些抽象詞、語氣、態度及需要語境才能理解的詞語。
+
+請分別分析：
+
+1. 哪一種媒介最適合？
+2. 為什麼？
+3. 其他媒介有什麼限制？
+4. 如果只使用單張圖片，可能造成什麼理解錯誤？
+5. 是否需要搭配教師說明或例句？
+
+最後請選擇一個主要建議：
+
+- 最適合單張圖片
+- 最適合連續情境圖片
+- 最適合短影片
 - 圖片與影片皆適合
-- 不建議單純使用圖片或影片
+- 不建議單純使用視覺媒介
 
-並說明判斷理由。
+請清楚說明選擇理由，不要為了製作圖片而勉強選擇視覺媒介。
 
-【任務二：設計視覺教學策略】
-根據判斷結果，提出最適合的教學方式。
+【五、視覺教材設計】
 
-如果適合圖片：
-1. 說明圖片應該呈現什麼內容。
-2. 指出人物、物品、動作及場景。
-3. 說明畫面中哪些細節能幫助學生理解詞義。
+依照分析結果，提出具體的畫面設計。
 
-如果適合影片：
-1. 設計約 5 至 10 秒的短影片。
-2. 描述畫面中的人物與動作。
-3. 說明影片的開始、過程與結尾。
-4. 說明如何透過動作變化呈現詞義。
+請說明：
 
-如果不適合直接使用圖片或影片：
-1. 說明不適合的原因。
-2. 提出更有效的教學方式。
-3. 可以改用情境對比圖、連續圖片或對話情境。
+1. 畫面主要人物。
+2. 人物正在做什麼。
+3. 重要物品或場景。
+4. 人物表情及動作。
+5. 畫面中最重要的視覺線索。
+6. 背景應該保留哪些內容。
+7. 哪些元素應該避免。
+8. 圖片如何與教學例句連結。
 
-【任務三：產生 AI 圖像生成提示詞】
-如果適合圖片，請產生一段可以直接交給 AI Image Generator 使用的英文提示詞。
+如果生詞具有抽象意義，請利用情境、人物反應或前後對比協助理解，但不可將比喻畫面誤當成詞語的唯一真實意思。
 
-要求：
-- 畫面內容符合生詞真正的意思。
-- 使用自然、清楚的生活情境。
-- 避免過多無關背景。
-- 人物表情與動作要容易理解。
-- 適合 ${level} 華語學習者。
-- 畫面不需要出現文字、字幕或水印。
-- 提供適合教材使用的構圖。
+【六、AI 圖像生成提示詞】
 
-【任務四：產生 AI 影片生成提示詞】
-如果適合影片，請產生一段可以直接交給 AI Video Generator 使用的英文提示詞。
+如果適合使用圖片，請提供一段完整的英文 AI Image Prompt。
 
-要求：
-- 影片長度約 5 至 10 秒。
-- 動作與場景清楚。
-- 畫面自然且連貫。
-- 能明確呈現生詞的意思。
-- 不需要字幕或文字。
-- 適合華語教學教材使用。
+必須包含：
 
-【任務五：教學應用建議】
+- Main subject
+- Character and action
+- Environment and context
+- Facial expression and body language
+- Composition and camera angle
+- Lighting and visual clarity
+- Educational illustration style
+- Appropriate visual complexity
+
+額外限制：
+
+1. 畫面必須符合生詞的真正意思。
+2. 不要出現不必要的背景物品。
+3. 不要加入文字、字幕、Logo 或水印。
+4. 不要讓人物或物品遮住主要視覺線索。
+5. 畫面適合華語教學教材。
+6. 不可用錯誤的動作或表情誤導學生。
+
+如果不適合圖片，請清楚說明不提供圖片提示詞的理由。
+
+【七、AI 影片生成提示詞】
+
+如果適合影片，請提供完整的英文 AI Video Prompt。
+
+影片長度約 5 至 10 秒。
+
+請按照以下順序設計：
+
+Scene 1：開始畫面。
+Scene 2：主要人物或物品的動作。
+Scene 3：動作或情境變化。
+Scene 4：最後呈現的結果。
+
+另外說明：
+
+1. 人物如何移動。
+2. 鏡頭如何呈現。
+3. 動作是否連續自然。
+4. 哪一個畫面最能呈現生詞意思。
+5. 是否需要固定鏡頭。
+
+不適合影片時，請說明原因，不要強迫產生影片提示詞。
+
+【八、華語課堂教學應用】
+
 請提供：
-1. 教師可以如何利用圖片或影片介紹生詞。
-2. 一個適合 ${level} 學習者的簡單提問。
+
+1. 教師如何利用圖片或影片介紹生詞。
+2. 一個符合${level}程度的簡單提問。
 3. 一個學生可以進行的口語練習。
-4. 一個容易產生的理解錯誤及修正方法。
+4. 一個適合學生的例句。
+5. 一個可能產生的理解錯誤。
+6. 教師應如何修正學生的理解。
 
-【輸出格式】
-請依照以下順序清楚呈現：
-一、生詞視覺教學適用性判斷
-二、判斷理由
-三、建議的視覺教學方式
-四、AI 圖像生成提示詞（若適用）
-五、AI 影片生成提示詞（若適用）
-六、華語課堂教學應用建議
+【九、替代教學策略】
 
-請使用繁體中文說明，英文圖像與影片提示詞除外。內容要具體、容易操作，並符合華語作為第二語言的教學需求。
+如果圖片或影片無法有效呈現詞義，請提出其他方式，例如：
 
-重要：不要為了產生圖片而勉強將抽象詞語具象化。如果視覺媒介無法有效呈現詞義，請明確指出限制並提出替代教學策略。`;
+- 情境對話
+- 例句比較
+- 同義詞或反義詞比較
+- 動作示範
+- 前後情境對比
+- 生活經驗分享
 
-  document.getElementById("output").value = prompt;
-  document.getElementById("result").style.display = "block";
+請說明為什麼替代方式比單純圖片更有效。
 
-  document.getElementById("result").scrollIntoView({
-    behavior: "smooth"
-  });
+【十、教師教材品質檢核】
+
+請提供以下檢核項目：
+
+□ 生詞詞義是否正確
+□ 詞性是否正確
+□ 例句是否自然
+□ 圖片是否能呈現核心詞義
+□ 人物動作是否清楚
+□ 是否符合學習者程度
+□ 是否符合教學情境
+□ 是否避免錯誤文化暗示
+□ 是否需要搭配文字或口語解釋
+□ 是否選擇了最適合的視覺媒介
+
+無法確認的項目請標示「需要教師查證」。
+
+【十一、最終輸出格式】
+
+請依序輸出：
+
+A. 生詞語言分析
+B. 學習者程度檢核
+C. 視覺媒介適用性判斷
+D. 視覺教材設計方案
+E. AI 圖像生成提示詞
+F. AI 影片生成提示詞
+G. 華語課堂教學應用
+H. 替代教學策略
+I. 教師教材品質檢核
+
+請使用繁體中文說明，英文圖像及影片提示詞除外。
+
+請提供具體、可操作的內容，不要只給簡短大綱。
+
+重要：請先判斷視覺媒介是否適合，再決定是否產生圖片或影片提示詞。不能為了完成所有項目而勉強將抽象詞語具象化。`;
+
+document.getElementById("output").value=prompt;
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth"
+});
+
 }
 
-function copyPrompt() {
+async function copyPrompt(){
 
-  const output = document.getElementById("output");
+const output=document.getElementById("output");
 
-  if (!output.value) {
-    alert("請先產生提示詞！");
-    return;
-  }
-
-  output.select();
-  output.setSelectionRange(0, 99999);
-
-  navigator.clipboard.writeText(output.value)
-    .then(() => {
-      alert("提示詞已成功複製！請貼到 ChatGPT 使用。");
-    })
-    .catch(() => {
-      document.execCommand("copy");
-      alert("請確認提示詞是否已複製。");
-    });
+if(!output.value){
+alert("請先產生提示詞！");
+return;
 }
 
-function resetForm() {
+if(navigator.clipboard&&window.isSecureContext){
 
-  document.getElementById("word").value = "";
-  document.getElementById("part").selectedIndex = 0;
-  document.getElementById("level").selectedIndex = 0;
-  document.getElementById("meaning").value = "";
-  document.getElementById("example").value = "";
-  document.getElementById("context").value = "";
-  document.getElementById("visual").selectedIndex = 0;
-  document.getElementById("extra").value = "";
-  document.getElementById("output").value = "";
-  document.getElementById("result").style.display = "none";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+try{
+await navigator.clipboard.writeText(output.value);
+alert("提示詞已成功複製！");
+return;
+}catch(error){
+// 改用備用複製方式
 }
+
+}
+
+output.focus();
+output.select();
+output.setSelectionRange(0,output.value.length);
+
+try{
+const success=document.execCommand("copy");
+
+if(success){
+alert("提示詞已成功複製！");
+}else{
+alert("複製失敗，請手動選取文字並按 Ctrl+C。");
+}
+}catch(error){
+alert("複製失敗，請手動選取文字並按 Ctrl+C。");
+}
+
+}
+
+function resetForm(){
+
+document.getElementById("word").value="";
+document.getElementById("part").selectedIndex=0;
+document.getElementById("level").selectedIndex=0;
+document.getElementById("meaning").value="";
+document.getElementById("example").value="";
+document.getElementById("context").value="";
+document.getElementById("visual").selectedIndex=0;
+document.getElementById("extra").value="";
+document.getElementById("output").value="";
+document.getElementById("result").style.display="none";
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
 </script>
 
 </body>
