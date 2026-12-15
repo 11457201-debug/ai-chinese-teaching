@@ -4,56 +4,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>生詞簡報製作提示詞生成器</title>
+<title>AI 生詞教學簡報生成器</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fa;font-family:Arial,"Noto Sans TC",sans-serif;color:#243447}
-header{background:#193b50;color:white;text-align:center;padding:35px 15px}
+
+body{
+margin:0;
+background:#f3f6fa;
+font-family:Arial,"Noto Sans TC",sans-serif;
+color:#243447;
+line-height:1.7;
+}
+
+header{
+background:#193b50;
+color:white;
+text-align:center;
+padding:35px 15px;
+}
+
 header h1{margin:0 0 10px}
-main{max-width:850px;margin:30px auto;padding:20px}
-.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;font-size:15px}
-textarea{min-height:90px;resize:vertical}
-button{background:#193b50;color:white;border:0;padding:13px 20px;border-radius:8px;cursor:pointer;font-size:15px;margin-top:15px}
+header p{margin:5px 0;color:#e0edf4}
+
+main{
+max-width:900px;
+margin:30px auto;
+padding:20px;
+}
+
+.panel{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 3px 15px #0001;
+margin-bottom:22px;
+}
+
+h2{
+color:#193b50;
+margin-top:0;
+}
+
+.intro{
+background:#eaf2f7;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+font-weight:bold;
+margin:16px 0 7px;
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccd5df;
+border-radius:8px;
+font-size:15px;
+font-family:inherit;
+background:white;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid #8eb5cc;
+border-color:#28617e;
+}
+
+button{
+background:#193b50;
+color:white;
+border:0;
+padding:13px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+margin-top:15px;
+}
+
 button:hover{background:#28617e}
-.result{white-space:pre-wrap;background:#f5f7fa;padding:18px;border-radius:10px;line-height:1.8;min-height:100px}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
+
 .secondary{background:#64748b}
-a{color:#d9edf7}
+.secondary:hover{background:#475569}
+
+.result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+background:#f5f7fa;
+padding:18px;
+border-radius:10px;
+line-height:1.9;
+min-height:130px;
+font-size:14px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
 small{color:#64748b}
+
+.tip{
+background:#fff8e8;
+border-left:4px solid #d6a84b;
+padding:12px 15px;
+border-radius:5px;
+margin-top:15px;
+font-size:14px;
+}
+
+.step{
+padding:10px 0;
+border-bottom:1px solid #edf0f3;
+}
+
+a{color:#28617e}
+
+footer{
+text-align:center;
+color:#64748b;
+font-size:13px;
+padding:20px;
+}
+
+@media(max-width:600px){
+main{padding:12px}
+.panel{padding:18px}
+header{padding:28px 12px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>生詞簡報製作提示詞生成器</h1>
-<p>AI Vocabulary Presentation Prompt Generator</p>
-<p>協助華語教師快速設計程度適切的生詞教學簡報</p>
+<h1>AI 生詞教學簡報生成器</h1>
+<p>AI Vocabulary Presentation Generator</p>
+<p>結合 TBCL 程度檢核與華語二語教學設計</p>
 </header>
 
 <main>
+
 <div class="panel">
 <h2>一、輸入教學資料</h2>
+
+<div class="intro">
+<strong>工具目的</strong>
+<p>協助華語教師分析生詞、掌握詞語用法，並產生適合不同程度學習者的教學簡報提示詞。</p>
+</div>
 
 <label>生詞</label>
 <input id="word" placeholder="例如：熱鬧">
 
 <label>詞性（可自行填寫）</label>
-<input id="pos" placeholder="例如：形容詞">
+<input id="pos" placeholder="例如：形容詞；不知道可以留白">
 
 <label>學習者程度</label>
 <select id="level">
-<option>A1－初級</option>
-<option>A2－初級</option>
-<option>B1－中級</option>
-<option>B2－中級</option>
-<option>C1－高級</option>
-<option>C2－高級</option>
 <option>TBCL 第一級</option>
 <option>TBCL 第二級</option>
 <option>TBCL 第三級</option>
 <option>TBCL 第四級</option>
 <option>TBCL 第五級</option>
+<option>TBCL 第六級</option>
+<option>A1－初級（CEFR）</option>
+<option>A2－初級（CEFR）</option>
+<option>B1－中級（CEFR）</option>
+<option>B2－中級（CEFR）</option>
+<option>C1－高級（CEFR）</option>
+<option>C2－高級（CEFR）</option>
+<option>教師自行指定程度</option>
 </select>
 
 <label>母語或解釋語言</label>
@@ -63,44 +193,93 @@ small{color:#64748b}
 <option>韓文</option>
 <option>越南文</option>
 <option>印尼文</option>
+<option>泰文</option>
 <option>不需要翻譯</option>
 </select>
 
 <label>教學主題或情境</label>
-<input id="scene" placeholder="例如：夜市、日常生活、購物">
+<input id="scene" placeholder="例如：夜市、餐廳、購物、日常生活">
 
 <label>其他教學需求</label>
-<textarea id="extra" placeholder="例如：希望搭配圖片、生活化例句、互動問答"></textarea>
+<textarea id="extra" placeholder="例如：希望搭配圖片、生活化例句、互動問答、文化比較"></textarea>
 
-<button onclick="generate()">產生簡報提示詞</button>
+<button onclick="generate()">產生升級版簡報提示詞</button>
+
+<div class="tip">
+<strong>教學提醒：</strong>
+TBCL、CEFR、TOCFL 與 HSK 屬於不同的能力標準或測驗系統，不應直接視為完全相同的等級。使用時應以指定標準為主要依據。
 </div>
+</div>
+
 
 <div class="panel">
 <h2>二、AI 簡報提示詞</h2>
-<p><small>產生後可以複製內容，貼到 ChatGPT 或其他 AI 工具。</small></p>
+
+<p><small>產生後，複製提示詞並貼到 ChatGPT 或其他 AI 工具，即可進一步製作教材。</small></p>
+
 <div id="result" class="result">請先輸入生詞，再按下產生按鈕。</div>
+
 <div class="actions">
 <button onclick="copyResult()">複製提示詞</button>
 <button class="secondary" onclick="resetForm()">重新輸入</button>
 </div>
 </div>
 
+
 <div class="panel">
-<h2>三、使用方式</h2>
+<h2>三、教學設計與品質檢核</h2>
+
+<div class="step">
+<strong>01｜生詞分析</strong>
+<p>確認詞性、詞義、注音、漢語拼音及實際使用方式。</p>
+</div>
+
+<div class="step">
+<strong>02｜程度適切性</strong>
+<p>依照指定的 TBCL 或 CEFR 程度控制詞彙、句型與解釋難度。</p>
+</div>
+
+<div class="step">
+<strong>03｜情境化教學</strong>
+<p>透過生活情境、圖片及例句，協助學生理解詞語。</p>
+</div>
+
+<div class="step">
+<strong>04｜練習與應用</strong>
+<p>安排辨識、選擇、填空及實際造句活動。</p>
+</div>
+
+<div class="step">
+<strong>05｜教師審核</strong>
+<p>檢查語言正確性、例句自然度、程度適切性及文化內容。</p>
+</div>
+</div>
+
+
+<div class="panel">
+<h2>四、使用方式</h2>
 <p>1. 輸入想要教學的生詞。</p>
-<p>2. 選擇學生的華語程度及解釋語言。</p>
-<p>3. 輸入教學情境及其他需求。</p>
-<p>4. 按下產生提示詞。</p>
-<p>5. 複製提示詞，交給 AI 製作簡報。</p>
+<p>2. 填寫詞性並選擇學習者程度。</p>
+<p>3. 選擇解釋語言及教學情境。</p>
+<p>4. 按下產生簡報提示詞。</p>
+<p>5. 複製提示詞，貼到 ChatGPT 或其他 AI 工具。</p>
+<p>6. 檢查 AI 產出的教材，確認內容正確後再用於教學。</p>
 </div>
 
 <p><a href="index.html">← 返回備課系統首頁</a></p>
+
 </main>
+
+<footer>
+AI 華語教師備課中心｜生詞教學簡報生成器
+</footer>
+
 
 <script>
 function generate(){
+
 const word=document.getElementById('word').value.trim();
-const pos=document.getElementById('pos').value.trim()||'請 AI 判斷';
+const pos=document.getElementById('pos').value.trim()||'請先分析並確認詞性';
 const level=document.getElementById('level').value;
 const language=document.getElementById('language').value;
 const scene=document.getElementById('scene').value.trim()||'日常生活';
@@ -108,64 +287,227 @@ const extra=document.getElementById('extra').value.trim()||'無';
 
 if(!word){
 alert('請先輸入生詞！');
+document.getElementById('word').focus();
 return;
 }
 
-const prompt=`【角色】
-你是一位具有華語作為第二語言教學經驗的專業教師及簡報設計者。
+const prompt=`【角色設定】
 
-【教學資料】
+你是一位具有華語作為第二語言教學經驗的專業教師、教材編輯者及簡報設計者。你熟悉臺灣華語、TBCL、CEFR、詞彙教學、溝通式教學法及任務型教學法。
+
+你的任務不只是解釋生詞，而是設計一份教師能夠實際使用、學生能夠理解及應用的生詞教學簡報。
+
+【一、教學基本資料】
+
 生詞：${word}
-詞性：${pos}
+教師提供的詞性：${pos}
 學習者程度：${level}
 解釋語言：${language}
 教學情境：${scene}
 其他需求：${extra}
 
-【教學任務】
-請為華語學習者製作一份完整的生詞教學簡報，並遵守以下要求：
+【二、生詞分析與正確性檢查】
 
-1. 生詞基本介紹：提供正確的詞性、注音、漢語拼音及解釋。
-2. 詞義說明：使用符合學生程度的簡單中文解釋，並提供${language}翻譯。
-3. 生活化例句：設計三個符合學習者程度的自然例句。
-4. 情境教學：設計一個與「${scene}」有關的生活情境。
-5. 圖片建議：每個重要詞義提供適合的圖片描述，不要使用抽象或難以理解的圖片。
-6. 常見錯誤：指出學生可能產生的詞義或使用錯誤。
-7. 互動練習：設計兩題選擇題及一題造句題，並提供答案。
-8. 教學總結：整理生詞的核心意義及使用方式。
+在製作簡報之前，請先完成以下分析：
 
-【簡報設計】
-- 使用繁體中文及台灣華語。
-- 每頁內容簡潔，不要塞入過多文字。
-- 適合投影片教學。
-- 每一頁標示標題、教學內容及圖片建議。
-- 不可使用超出${level}程度太多的詞彙。
-- 不確定的詞義或翻譯應明確標示，不可自行捏造。
+1. 詞性判斷：
+確認生詞的詞性，並說明判斷理由。如果教師提供的詞性不正確，請指出並修正。
 
-請依照上述條件，製作一份適合華語教師直接使用的生詞教學簡報。`;
+2. 詞義分析：
+提供符合教學情境的核心詞義。如果生詞具有多個意思，請區分不同義項，並指出本次教學最適合的意思。
+
+3. 注音與漢語拼音：
+提供正確的臺灣華語注音符號及帶聲調的漢語拼音。
+
+4. 翻譯：
+提供${language}的對應解釋。翻譯應符合實際語境，不可只提供字面翻譯。
+
+5. 詞語搭配：
+提供三至五個自然常見的搭配詞，並說明使用方式。
+
+6. 近義詞與反義詞：
+適合時才提供，並說明詞義差異。沒有合適詞語時，不要勉強編造。
+
+【三、TBCL 與程度適切性檢核】
+
+請以教師指定的程度作為主要教學依據。
+
+1. 如果指定 TBCL，請以 TBCL 作為主要參考標準。
+2. 如果指定 CEFR，請以 CEFR 作為主要參考標準。
+3. 不可以將 TBCL、CEFR、TOCFL、HSK 的級別直接視為完全等同。
+4. 如果無法查證該生詞是否收錄於指定級別，必須標示「尚待查證」，不可假裝已經核對官方資料。
+5. 區分生詞本身的程度與例句中其他詞彙的難度。
+6. 優先使用學生已經學過的詞彙解釋新詞。
+7. 如果例句出現超出程度的詞彙，請提供更簡單的替代說法。
+
+請輸出：
+- 程度適切性分析
+- 可能超出程度的詞語
+- 建議調整方式
+- 需要教師查證的項目
+
+【四、簡報內容設計】
+
+請製作一份約 8 至 10 頁的生詞教學簡報。
+
+第 1 頁：情境導入
+- 以「${scene}」作為教學情境。
+- 使用生活化圖片或問題引起學生注意。
+- 不要一開始就直接給答案。
+
+第 2 頁：生詞介紹
+- 呈現生詞。
+- 提供詞性、注音、漢語拼音。
+- 使用簡單中文解釋。
+- 提供${language}翻譯。
+
+第 3 頁：詞義理解
+- 說明生詞的核心意義。
+- 使用學生容易理解的文字。
+- 如果有多個義項，說明本次教學選擇的意思。
+
+第 4 頁：詞語搭配
+- 提供三至五個常見搭配詞。
+- 說明搭配詞的意思及使用方式。
+- 避免不自然或不常見的組合。
+
+第 5 頁：生活化例句
+- 設計三個自然、正確的例句。
+- 每個例句附上簡單解釋。
+- 例句應符合學生程度。
+- 例句應呈現不同的實際使用情境。
+
+第 6 頁：情境應用
+- 設計一個與「${scene}」相關的情境。
+- 讓學生理解如何在真實生活中使用生詞。
+- 可以加入人物對話或情境圖片。
+
+第 7 頁：常見錯誤
+- 說明學生可能出現的詞義誤解。
+- 分析常見的搭配或語法錯誤。
+- 提供正確與錯誤用法的比較。
+- 不要把可以成立的語句誤判為錯誤。
+
+第 8 頁：互動練習
+請設計：
+- 兩題選擇題。
+- 一題填空題。
+- 一題造句題。
+- 提供正確答案及簡單解析。
+
+第 9 頁：實際溝通活動
+- 設計一個適合學生程度的口語活動。
+- 讓學生使用目標生詞進行溝通。
+- 提供教師指導語及學生任務。
+
+第 10 頁：教學總結
+- 整理生詞的核心詞義。
+- 回顧詞性、搭配詞及例句。
+- 提供學生可以帶走的實用句子。
+
+【五、簡報視覺設計】
+
+1. 使用繁體中文及臺灣華語。
+2. 每頁只呈現一個主要教學重點。
+3. 避免大量文字堆疊。
+4. 使用清楚、容易理解的圖片。
+5. 圖片必須能夠幫助學生理解詞義，不可以只是裝飾。
+6. 建議使用一致的配色、字體及版面。
+7. 重要生詞應以醒目方式呈現。
+8. 每頁提供圖片生成建議或具體圖片描述。
+9. 圖片內容應符合臺灣生活文化及教學情境。
+10. 不可使用錯誤的中文字或不正確的注音。
+
+【六、教師教材品質審核】
+
+在簡報最後，另外提供一份教師檢核表：
+
+□ 生詞詞性是否正確
+□ 詞義解釋是否符合實際使用情境
+□ 注音與漢語拼音是否正確
+□ 翻譯是否符合語境
+□ 詞語搭配是否自然
+□ 例句是否符合學習者程度
+□ 是否使用臺灣繁體中文
+□ 練習題是否有明確答案
+□ 教學活動是否能促進學生實際溝通
+□ TBCL 或其他程度標準是否經過查證
+
+如果某項資料無法確認，請明確標示「需要教師查證」，不要自行捏造。
+
+【七、最終輸出要求】
+
+請依照以下順序輸出：
+
+A. 生詞基本分析
+B. 程度適切性分析
+C. 完整簡報逐頁內容
+D. 圖片與視覺設計建議
+E. 練習題及答案
+F. 教師教材品質審核表
+
+請確保內容具有教學專業性、語言正確性及實際操作價值。
+
+不要只給我簡報大綱，必須提供每一頁可以直接放入投影片的完整內容。
+
+請開始製作。`;
 
 document.getElementById('result').textContent=prompt;
 }
 
 function copyResult(){
-const text=document.getElementById('result').textContent;
+
+const result=document.getElementById('result');
+const text=result.textContent;
+
 if(text==='請先輸入生詞，再按下產生按鈕。'){
 alert('請先產生提示詞！');
 return;
 }
+
+if(navigator.clipboard && window.isSecureContext){
 navigator.clipboard.writeText(text).then(()=>{
-alert('提示詞已複製！');
+alert('提示詞已成功複製！');
 }).catch(()=>{
-alert('複製失敗，請手動選取文字複製。');
+fallbackCopy(text);
 });
+}else{
+fallbackCopy(text);
+}
+}
+
+function fallbackCopy(text){
+const area=document.createElement('textarea');
+area.value=text;
+area.style.position='fixed';
+area.style.opacity='0';
+document.body.appendChild(area);
+area.select();
+
+try{
+document.execCommand('copy');
+alert('提示詞已複製！');
+}catch(error){
+alert('複製失敗，請手動選取文字複製。');
+}
+
+document.body.removeChild(area);
 }
 
 function resetForm(){
-document.querySelectorAll('input,textarea').forEach(x=>x.value='');
+
+document.querySelectorAll('input,textarea').forEach(x=>{
+x.value='';
+});
+
 document.getElementById('level').selectedIndex=0;
 document.getElementById('language').selectedIndex=0;
-document.getElementById('result').textContent='請先輸入生詞，再按下產生按鈕。';
+
+document.getElementById('result').textContent=
+'請先輸入生詞，再按下產生按鈕。';
+
 }
 </script>
+
 </body>
 </html>
