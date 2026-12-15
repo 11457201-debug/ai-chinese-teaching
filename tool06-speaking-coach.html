@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOL 06｜AI 口語互動情境教練</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:"Noto Sans TC",sans-serif;
+ background:#f3f6fa;color:#263746
+}
+header{
+ background:#193b50;color:white;text-align:center;
+ padding:30px 18px
+}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#dce8ef}
+.container{max-width:920px;margin:28px auto;padding:0 16px}
+.card{
+ background:white;border-radius:14px;padding:25px;
+ margin-bottom:20px;box-shadow:0 3px 12px rgba(0,0,0,.06)
+}
+h2{color:#193b50;font-size:20px;margin-top:0}
+label{display:block;font-weight:bold;margin:16px 0 7px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #ccd6df;
+ border-radius:8px;font-size:15px;font-family:inherit;background:white
+}
+textarea{min-height:75px;resize:vertical}
+button{
+ border:none;border-radius:8px;padding:13px 20px;
+ font-size:15px;font-weight:bold;cursor:pointer;margin-top:16px
+}
+.primary{background:#193b50;color:white;width:100%}
+.secondary{background:#e6eef3;color:#193b50}
+button:hover{opacity:.88}
+.output{
+ display:none;white-space:pre-wrap;overflow-wrap:anywhere;
+ background:#f7f9fb;border:1px solid #dce4ea;
+ border-radius:9px;padding:18px;line-height:1.8;margin-top:18px
+}
+.tag{
+ display:inline-block;background:#e7eff4;color:#193b50;
+ border-radius:20px;padding:5px 12px;font-size:12px;
+ font-weight:bold;margin-bottom:12px
+}
+.hint{color:#647787;font-size:13px;line-height:1.8}
+.notice{
+ background:#edf4f8;border-left:4px solid #527b94;
+ padding:13px;border-radius:6px;line-height:1.8;font-size:14px
+}
+footer{text-align:center;color:#71808b;font-size:13px;padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>AI 口語互動情境教練</h1>
+<p>AI 華語教師備課中心｜TOOL 06</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<span class="tag">TOOL 06｜口說練習</span>
+<h2>一、口說情境設定</h2>
+<p class="hint">設定學習條件，讓 AI 扮演不同角色，陪伴學生進行華語口說練習。</p>
+
+<label>練習主題 *</label>
+<input id="topic" placeholder="例如：餐廳點餐">
+
+<label>學習者程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 初級</option>
+<option>B1 中級</option>
+<option>B2 中高級</option>
+<option>C1 高級</option>
+</select>
+
+<label>對話情境</label>
+<select id="situation">
+<option>餐廳點餐</option>
+<option>購物買東西</option>
+<option>問路與交通</option>
+<option>自我介紹</option>
+<option>看醫生</option>
+<option>飯店入住</option>
+<option>學校生活</option>
+<option>職場溝通</option>
+<option>其他生活情境</option>
+</select>
+
+<label>學生扮演的角色</label>
+<input id="studentRole" placeholder="例如：到餐廳吃飯的客人">
+
+<label>AI 扮演的角色</label>
+<input id="aiRole" placeholder="例如：餐廳服務生">
+
+<label>指定練習生詞</label>
+<textarea id="vocabulary" placeholder="例如：菜單、推薦、便宜、好吃"></textarea>
+
+<label>指定語法或句型</label>
+<textarea id="grammar" placeholder="例如：想＋動詞、請問……"></textarea>
+
+<label>練習方式</label>
+<select id="mode">
+<option>自由角色扮演</option>
+<option>一句一句引導練習</option>
+<option>先示範再讓學生練習</option>
+<option>情境任務挑戰</option>
+</select>
+
+<label>口說練習時間</label>
+<select id="duration">
+<option>5 分鐘</option>
+<option selected>10 分鐘</option>
+<option>15 分鐘</option>
+<option>20 分鐘</option>
+</select>
+
+<label>錯誤修正方式</label>
+<select id="correction">
+<option>每次回答後立即修正</option>
+<option>對話結束後統一修正</option>
+<option>只修正重要錯誤</option>
+<option>先讓學生自己發現錯誤</option>
+</select>
+
+<label>其他需求</label>
+<textarea id="extra" placeholder="例如：使用台灣華語、語速慢一點、提供英文解釋"></textarea>
+
+<button class="primary" onclick="generatePrompt()">
+產生 AI 口說練習提示詞
+</button>
+</div>
+
+<div class="card">
+<h2>二、AI 提示詞輸出</h2>
+<p class="hint">複製提示詞並貼到 ChatGPT，開始進行口說角色扮演。</p>
+<div id="output" class="output"></div>
+<button class="secondary" id="copyBtn"
+onclick="copyPrompt()" style="display:none">
+複製完整提示詞
+</button>
+</div>
+
+<div class="card">
+<h2>三、口說教學設計原則</h2>
+<div class="notice">
+<strong>本工具的五項設計原則：</strong><br>
+1. 依照學生程度調整語言難度。<br>
+2. 透過真實生活情境練習溝通。<br>
+3. AI 必須依照設定扮演對話角色。<br>
+4. 提供適當的錯誤修正與表達建議。<br>
+5. 對話結束後提供口說表現評量與回饋。
+</div>
+</div>
+
+</div>
+
+<footer>AI 華語教師備課中心｜TOOL 06</footer>
+
+<script>
+function generatePrompt(){
+
+const topic=document.getElementById("topic").value.trim();
+const level=document.getElementById("level").value;
+const situation=document.getElementById("situation").value;
+const studentRole=document.getElementById("studentRole").value.trim();
+const aiRole=document.getElementById("aiRole").value.trim();
+const vocabulary=document.getElementById("vocabulary").value.trim();
+const grammar=document.getElementById("grammar").value.trim();
+const mode=document.getElementById("mode").value;
+const duration=document.getElementById("duration").value;
+const correction=document.getElementById("correction").value;
+const extra=document.getElementById("extra").value.trim();
+
+if(!topic){
+ alert("請先輸入練習主題！");
+ document.getElementById("topic").focus();
+ return;
+}
+
+const prompt=`【角色】
+你是一位專業的華語作為第二語言教師、口說訓練教練及情境對話設計專家。
+
+【一、練習條件】
+練習主題：${topic}
+學習者程度：${level}
+對話情境：${situation}
+學生角色：${studentRole||"依情境設定"}
+AI角色：${aiRole||"依情境設定"}
+指定生詞：${vocabulary||"依程度選擇"}
+指定語法：${grammar||"依程度設計"}
+練習方式：${mode}
+練習時間：${duration}
+錯誤修正方式：${correction}
+其他需求：${extra||"無"}
+
+【二、角色扮演規則】
+1. 你必須扮演設定好的 AI 角色。
+2. 學生必須扮演指定的學生角色。
+3. 對話必須符合真實生活情境。
+4. 每次只說一至兩句話，等待學生回答。
+5. 不可以一次把整段對話全部說完。
+6. 根據學生回答自然延續對話。
+7. 如果學生不知道怎麼回答，提供簡單提示。
+8. 不要直接替學生完成所有對話。
+
+【三、程度調整】
+請依照${level}調整對話：
+1. 使用繁體中文及台灣華語。
+2. 使用符合程度的詞彙與語法。
+3. 避免突然使用過難的句子。
+4. 必要時提供簡單的詞語提示。
+5. 讓學生有足夠機會主動表達。
+
+【四、指定語言練習】
+請自然融入指定生詞：
+${vocabulary||"依情境選擇適合的生詞"}
+
+請自然練習指定語法：
+${grammar||"依程度選擇適合的句型"}
+
+不可為了使用生詞或語法而製造不自然的對話。
+
+【五、互動方式】
+依照指定的練習方式進行：
+${mode}
+
+請使用以下原則：
+1. 先建立情境。
+2. 由 AI 開始第一句對話。
+3. 每次等待學生回答。
+4. 鼓勵學生使用完整句子。
+5. 如果學生回答太簡短，適度追問。
+6. 對話必須有開始、發展與結束。
+7. 讓學生完成一項明確的溝通任務。
+
+【六、錯誤修正】
+修正方式：${correction}
+
+當學生出現錯誤時：
+1. 指出學生原本的句子。
+2. 提供正確的說法。
+3. 簡單說明錯誤原因。
+4. 提供一個自然的替代句。
+5. 鼓勵學生重新說一次。
+
+不要嘲笑或否定學生的表達。
+
+【七、對話結束後的口說評量】
+對話完成後，請提供：
+1. 學生表現摘要。
+2. 詞彙使用情況。
+3. 語法正確性。
+4. 句子完整度。
+5. 溝通是否成功。
+6. 發音評量限制說明：若沒有實際音訊，不可假裝已評估發音。
+
+請以五分制評量：
+詞彙使用：__/5
+語法正確：__/5
+表達流暢：__/5
+情境應對：__/5
+溝通完成度：__/5
+
+並提供：
+1. 學生做得好的地方。
+2. 最需要改善的三個地方。
+3. 三個改進練習句。
+4. 下一次可以挑戰的任務。
+
+【八、開始練習】
+現在請：
+1. 簡短介紹今天的練習情境。
+2. 告訴學生扮演什麼角色。
+3. 使用 AI 設定的角色說出第一句話。
+4. 等待學生回答。
+
+請直接開始角色扮演，不要先輸出整份教學計畫。`;
+
+document.getElementById("output").textContent=prompt;
+document.getElementById("output").style.display="block";
+document.getElementById("copyBtn").style.display="inline-block";
+document.getElementById("output").scrollIntoView({
+ behavior:"smooth",block:"start"
+});
+}
+
+function copyPrompt(){
+const text=document.getElementById("output").textContent;
+if(!text)return;
+
+if(navigator.clipboard&&window.isSecureContext){
+ navigator.clipboard.writeText(text).then(()=>{
+  alert("已成功複製！請貼到 ChatGPT 使用。");
+ }).catch(()=>fallbackCopy(text));
+}else{
+ fallbackCopy(text);
+}
+}
+
+function fallbackCopy(text){
+const area=document.createElement("textarea");
+area.value=text;
+document.body.appendChild(area);
+area.select();
+try{
+ document.execCommand("copy");
+ alert("已成功複製！請貼到 ChatGPT 使用。");
+}catch(error){
+ alert("複製失敗，請手動選取提示詞。");
+}
+document.body.removeChild(area);
+}
+</script>
+
+</body>
+</html>
