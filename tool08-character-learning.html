@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOL 08｜AI 漢字學習助手</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:30px 15px;
+  font-family:"Noto Sans TC",sans-serif;
+  background:#f3f6fa;
+  color:#263746;
+}
+.container{
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #0000000d;
+}
+h1{color:#193b50;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:25px}
+label{
+  display:block;
+  font-weight:bold;
+  margin:18px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+  font-family:inherit;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+  border:0;
+  padding:13px 22px;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary{background:#193b50;color:white}
+.secondary{background:#e8eef3;color:#193b50}
+#result{
+  display:none;
+  margin-top:25px;
+  padding:18px;
+  background:#f5f8fb;
+  border-radius:10px;
+}
+#prompt{
+  white-space:pre-wrap;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.back{display:inline-block;margin-bottom:20px;color:#37647c}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="index.html">← 返回首頁</a>
+
+<h1>TOOL 08｜AI 漢字學習助手</h1>
+<p class="subtitle">運用 AI 分析漢字字形、部件與筆順，設計適合華語學習者的漢字教學活動。</p>
+
+<label>教學漢字</label>
+<input id="character" placeholder="例如：學、吃、喝、家">
+
+<label>學習者程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 初級</option>
+<option>B1 中級</option>
+<option>B2 中級</option>
+<option>C1 高級</option>
+</select>
+
+<label>教學語言</label>
+<select id="language">
+<option>繁體中文＋英文</option>
+<option>簡單繁體中文</option>
+<option>繁體中文＋越南文</option>
+<option>繁體中文＋印尼文</option>
+<option>繁體中文＋日文</option>
+</select>
+
+<label>教學重點</label>
+<select id="focus">
+<option>漢字字形與字義</option>
+<option>部首與部件分析</option>
+<option>筆順與書寫教學</option>
+<option>形近字比較</option>
+<option>綜合漢字教學</option>
+</select>
+
+<label>教學時間</label>
+<select id="time">
+<option>10 分鐘</option>
+<option>15 分鐘</option>
+<option>20 分鐘</option>
+<option>30 分鐘</option>
+</select>
+
+<label>其他教學需求</label>
+<textarea id="extra" placeholder="例如：提供生活化例詞、簡單例句、常見錯誤。"></textarea>
+
+<button class="primary" onclick="generatePrompt()">產生漢字教學提示詞</button>
+
+<div id="result">
+<h3>AI 漢字教學提示詞</h3>
+<div id="prompt"></div>
+<button class="secondary" onclick="copyPrompt()">複製提示詞</button>
+</div>
+
+</div>
+
+<script>
+function generatePrompt(){
+ const character=document.getElementById("character").value.trim();
+ const level=document.getElementById("level").value;
+ const language=document.getElementById("language").value;
+ const focus=document.getElementById("focus").value;
+ const time=document.getElementById("time").value;
+ const extra=document.getElementById("extra").value.trim();
+
+ if(!character){
+  alert("請先輸入要教學的漢字！");
+  return;
+ }
+
+ const prompt=`【角色】
+你是一位專業的華語作為第二語言教師、漢字教學專家及教材設計者。
+
+【教學資料】
+教學漢字：${character}
+學習者程度：${level}
+教學語言：${language}
+教學重點：${focus}
+教學時間：${time}
+其他需求：${extra || "無"}
+
+【任務一：漢字基本分析】
+1. 說明漢字的基本意義。
+2. 說明正確讀音及注音、漢語拼音。
+3. 分析部首與可辨識的字形部件。
+4. 說明字形結構，例如左右、上下或獨體字。
+5. 若涉及字源，請區分有可靠依據的字源資料與現代字形分析，不要自行編造。
+
+【任務二：筆順與書寫教學】
+1. 提供正確筆畫數。
+2. 依照標準繁體中文書寫規範說明筆順。
+3. 逐筆說明書寫方向與位置。
+4. 提醒學生常見的書寫錯誤。
+5. 若無法確認筆順或字形細節，請明確標示需要查證。
+6. 不得只用文字宣稱已提供實際筆順動畫或圖片。
+
+【任務三：詞語與例句】
+1. 提供5個常見詞語。
+2. 提供3個符合${level}程度的生活化例句。
+3. 提供簡單的詞語解釋。
+4. 如有容易混淆的形近字，請提供比較。
+
+【任務四：漢字練習】
+1. 設計3題字形辨識題。
+2. 設計2題詞語填空題。
+3. 設計1題造句練習。
+4. 每題提供答案與簡單解析。
+
+【任務五：教學活動】
+請設計一份${time}的漢字教學流程，包含：
+1. 漢字呈現。
+2. 字形觀察。
+3. 筆順示範。
+4. 學生書寫。
+5. 學習檢核。
+
+【輸出格式】
+一、漢字基本資料
+二、字形與部件分析
+三、筆順與書寫說明
+四、常見詞語與例句
+五、漢字練習與答案
+六、教學流程與時間
+七、教師教學提醒
+
+請使用${language}說明，內容必須符合${level}學生的理解能力，使用繁體中文標準字形。`;
+
+ document.getElementById("prompt").textContent=prompt;
+ document.getElementById("result").style.display="block";
+}
+
+function copyPrompt(){
+ const text=document.getElementById("prompt").textContent;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert("提示詞已複製！"))
+   .catch(()=>fallbackCopy(text));
+ }else{
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand("copy");
+  alert("提示詞已複製！");
+ }catch(e){
+  alert("複製失敗，請手動選取文字複製。");
+ }
+ area.remove();
+}
+</script>
+</body>
+</html>
