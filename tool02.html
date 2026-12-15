@@ -4,65 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>語法簡報生成器</title>
+<title>AI 語法教學簡報生成器</title>
+
 <style>
-body {
-  font-family: "Noto Sans TC", sans-serif;
-  background: #f1f5f9;
-  margin: 0;
-  padding: 30px 15px;
-  color: #1e293b;
+*{box-sizing:border-box}
+
+body{
+font-family:"Noto Sans TC",Arial,sans-serif;
+background:#f1f5f9;
+margin:0;
+padding:25px 15px;
+color:#1e293b;
+line-height:1.7;
 }
-.container {
-  max-width: 760px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 4px 18px #00000012;
+
+header{
+background:#193b50;
+color:white;
+text-align:center;
+padding:30px 15px;
+margin:-25px -15px 25px;
 }
-h1 { color: #1e3a8a; }
-p { color: #64748b; }
-label {
-  display: block;
-  margin-top: 18px;
-  font-weight: bold;
+
+header h1{margin:0 0 8px}
+header p{color:#e0edf4;margin:5px 0}
+
+.container{
+max-width:900px;
+margin:auto;
 }
-input, select, textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  margin-top: 7px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font-size: 16px;
+
+.panel{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 4px 18px #00000012;
+margin-bottom:22px;
 }
-textarea { min-height: 90px; }
-button {
-  margin-top: 20px;
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 8px;
-  background: #1d4ed8;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+
+h2{color:#193b50;margin-top:0}
+
+.intro{
+background:#eaf2f7;
+padding:15px;
+border-radius:10px;
+margin-bottom:20px;
 }
-#result {
-  white-space: pre-wrap;
-  background: #eff6ff;
-  padding: 18px;
-  border-radius: 8px;
-  margin-top: 20px;
-  line-height: 1.8;
+
+label{
+display:block;
+margin-top:18px;
+font-weight:bold;
 }
-a { color: #1d4ed8; }
+
+input,select,textarea{
+width:100%;
+box-sizing:border-box;
+padding:12px;
+margin-top:7px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+font-size:15px;
+font-family:inherit;
+background:white;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+outline:2px solid #8eb5cc;
+border-color:#28617e;
+}
+
+button{
+margin-top:18px;
+padding:12px 20px;
+border:0;
+border-radius:8px;
+background:#193b50;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+button:hover{background:#28617e}
+
+.secondary{background:#64748b}
+.secondary:hover{background:#475569}
+
+#result{
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+background:#eff6ff;
+padding:18px;
+border-radius:10px;
+margin-top:20px;
+line-height:1.9;
+min-height:130px;
+font-size:14px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.tip{
+background:#fff8e8;
+border-left:4px solid #d6a84b;
+padding:12px 15px;
+border-radius:5px;
+margin-top:15px;
+font-size:14px;
+}
+
+.step{
+padding:12px 0;
+border-bottom:1px solid #edf0f3;
+}
+
+small{color:#64748b}
+
+a{color:#28617e}
+
+footer{
+text-align:center;
+color:#64748b;
+padding:20px;
+font-size:13px;
+}
+
+@media(max-width:600px){
+.panel{padding:18px}
+header{padding:25px 12px}
+}
 </style>
 </head>
+
 <body>
+
+<header>
+<h1>AI 語法教學簡報生成器</h1>
+<p>AI Chinese Grammar Presentation Generator</p>
+<p>結合 TBCL 程度檢核與四階段語法教學設計</p>
+</header>
+
 <div class="container">
-<h1>語法簡報生成器</h1>
-<p>輸入語法點與教學條件，快速產生華語語法教學簡報提示詞。</p>
+
+<div class="panel">
+
+<h2>一、輸入教學資料</h2>
+
+<div class="intro">
+<strong>工具目的</strong>
+<p>協助華語教師分析語法結構、設計教學活動，並產生符合學習者程度的語法教學簡報。</p>
+</div>
 
 <label>語法點</label>
 <input id="grammar" placeholder="例如：想＋動詞">
@@ -72,15 +172,23 @@ a { color: #1d4ed8; }
 
 <label>學習者程度</label>
 <select id="level">
-<option>A1－初級</option>
-<option>A2－初級</option>
-<option>B1－中級</option>
-<option>B2－中高級</option>
-<option>C1－高級</option>
+<option>TBCL 第一級</option>
+<option>TBCL 第二級</option>
+<option>TBCL 第三級</option>
+<option>TBCL 第四級</option>
+<option>TBCL 第五級</option>
+<option>TBCL 第六級</option>
+<option>A1－初級（CEFR）</option>
+<option>A2－初級（CEFR）</option>
+<option>B1－中級（CEFR）</option>
+<option>B2－中高級（CEFR）</option>
+<option>C1－高級（CEFR）</option>
+<option>C2－高級（CEFR）</option>
+<option>教師自行指定程度</option>
 </select>
 
 <label>教學主題／情境</label>
-<input id="scene" placeholder="例如：假日活動">
+<input id="scene" placeholder="例如：假日活動、餐廳點餐、日常生活">
 
 <label>教學時間</label>
 <select id="time">
@@ -91,85 +199,331 @@ a { color: #1d4ed8; }
 </select>
 
 <label>其他需求</label>
-<textarea id="other" placeholder="例如：使用簡單中文、加入圖片和互動練習"></textarea>
+<textarea id="other" placeholder="例如：使用簡單中文、加入圖片、互動練習、文化比較"></textarea>
 
-<button onclick="generate()">產生簡報提示詞</button>
-<button onclick="copyPrompt()">複製提示詞</button>
-<button onclick="resetForm()" style="background:#64748b">重新輸入</button>
+<button onclick="generate()">產生升級版簡報提示詞</button>
+
+<div class="tip">
+<strong>教學提醒：</strong>
+TBCL、CEFR、TOCFL 與 HSK 是不同的能力標準或測驗系統，不應直接視為完全相同的級別。請以指定標準為主要依據，並查證官方資料。
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>二、AI 語法簡報提示詞</h2>
+
+<p><small>產生後可以複製提示詞，貼到 ChatGPT 或其他 AI 工具。</small></p>
 
 <div id="result">產生的提示詞會顯示在這裡。</div>
 
-<p><a href="index.html">← 返回系統首頁</a></p>
+<div class="actions">
+<button onclick="copyPrompt()">複製提示詞</button>
+<button class="secondary" onclick="resetForm()">重新輸入</button>
 </div>
 
+</div>
+
+
+<div class="panel">
+
+<h2>三、四階段語法教學流程</h2>
+
+<div class="step">
+<strong>01｜呈現／引導 Presentation</strong>
+<p>利用情境、圖片及例句，引導學生理解語法的意義與使用方式。</p>
+</div>
+
+<div class="step">
+<strong>02｜操練 Practice</strong>
+<p>透過替換、句型及填空練習，協助學生掌握語法結構。</p>
+</div>
+
+<div class="step">
+<strong>03｜應用 Production</strong>
+<p>讓學生在對話或生活情境中使用目標語法。</p>
+</div>
+
+<div class="step">
+<strong>04｜延伸 Extension</strong>
+<p>透過不同情境、比較句型或個人經驗，增加語法的實際應用能力。</p>
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>四、使用方式</h2>
+<p>1. 輸入語法點及例句。</p>
+<p>2. 選擇學習者程度。</p>
+<p>3. 設定教學主題及教學時間。</p>
+<p>4. 按下產生簡報提示詞。</p>
+<p>5. 複製提示詞，交給 AI 製作簡報。</p>
+<p>6. 教師檢查語法正確性及教材難度，再用於教學。</p>
+
+</div>
+
+<p><a href="index.html">← 返回系統首頁</a></p>
+
+</div>
+
+<footer>
+AI 華語教師備課中心｜語法教學簡報生成器
+</footer>
+
+
 <script>
-function generate() {
-  const grammar = document.getElementById("grammar").value.trim();
-  const example = document.getElementById("example").value.trim();
-  const level = document.getElementById("level").value;
-  const scene = document.getElementById("scene").value.trim();
-  const time = document.getElementById("time").value;
-  const other = document.getElementById("other").value.trim();
 
-  if (!grammar || !example) {
-    alert("請至少輸入語法點和例句！");
-    return;
-  }
+function generate(){
 
-  const prompt = `【角色】
-你是一位具有華語作為第二語言教學經驗的專業教師及簡報設計者。
+const grammar=document.getElementById("grammar").value.trim();
+const example=document.getElementById("example").value.trim();
+const level=document.getElementById("level").value;
+const scene=document.getElementById("scene").value.trim()||"日常生活";
+const time=document.getElementById("time").value;
+const other=document.getElementById("other").value.trim()||"無";
 
-【教學資料】
+if(!grammar||!example){
+alert("請至少輸入語法點和例句！");
+return;
+}
+
+const prompt=`【角色設定】
+
+你是一位具有華語作為第二語言教學經驗的專業教師、教材編輯者及簡報設計者。你熟悉臺灣華語、TBCL、CEFR、Communicative Language Teaching 及 Task-Based Language Teaching。
+
+你的任務是設計一份具有語言正確性、程度適切性及溝通功能的華語語法教學簡報。
+
+【一、教學基本資料】
+
 語法點：${grammar}
-例句：${example}
+教師提供的例句：${example}
 學習者程度：${level}
-教學情境：${scene || "日常生活"}
+教學主題／情境：${scene}
 教學時間：${time}
-其他需求：${other || "無"}
+其他需求：${other}
 
-【教學任務】
-請設計一份完整的華語語法教學簡報，內容包含：
-1. 語法點介紹與簡單說明。
-2. 句型結構及使用方式。
-3. 至少三個符合學習者程度的生活化例句。
-4. 情境引導，幫助學生理解語法。
-5. 容易混淆的用法及常見錯誤。
-6. 兩題選擇題及一題造句題，並提供答案。
-7. 教學總結。
+【二、語法分析】
 
-【簡報設計】
-使用繁體中文及台灣華語。
-每頁內容簡潔，適合投影片教學。
-避免使用超出學生程度的詞彙。
-每頁請提供標題、教學內容及圖片建議。
-請依照以上條件，製作教師可以直接使用的完整教學簡報。`;
+請先分析目標語法，再開始設計簡報。
 
-  document.getElementById("result").textContent = prompt;
+1. 說明語法的核心意義及語用功能。
+2. 分析句型結構及組成成分。
+3. 說明語法的使用條件及限制。
+4. 分析教師提供的例句是否正確、自然。
+5. 如果例句不自然或不正確，請說明原因並提供修正版本。
+6. 區分語法規則與特定情境下的語用選擇。
+7. 如果同一語法有不同用法，請區分核心用法及延伸用法。
+
+【三、程度適切性檢核】
+
+請以${level}作為主要教學依據。
+
+1. 若指定 TBCL，請優先依照 TBCL 官方資料進行核對。
+2. 若指定 CEFR，請以 CEFR 描述為參考。
+3. 不可以直接將 TBCL、CEFR、TOCFL、HSK 的級別視為完全相同。
+4. 如果無法確認語法點的官方分級，請標示「尚待查證」，不可自行編造級別。
+5. 檢查例句中的詞彙、句型及語法複雜度。
+6. 優先使用學生已學過的詞彙解釋新語法。
+7. 如果例句超出學生程度，請提供更簡單的版本。
+
+請輸出：
+- 程度適切性分析
+- 可能超出程度的詞彙或句型
+- 建議調整方式
+- 尚待教師查證的內容
+
+【四、語法比較與常見錯誤】
+
+1. 提供至少三個正確例句。
+2. 設計兩個容易混淆的句型或用法比較。
+3. 說明不同句型的語意差異。
+4. 提供學生可能產生的三種錯誤。
+5. 說明錯誤原因。
+6. 提供正確修正方式。
+7. 不可以把所有不符合單一範例的句子都判斷為錯誤。
+8. 應考慮語境、語意及實際使用情況。
+
+【五、四階段教學設計】
+
+請依照以下四個階段安排教學：
+
+第一階段：呈現／引導 Presentation
+
+- 使用「${scene}」作為教學情境。
+- 透過圖片、對話或生活問題引起學生注意。
+- 讓學生先理解語法的使用情境。
+- 提供教師引導問題及預期學生回答。
+- 不要一開始就只給學生背誦規則。
+
+第二階段：操練 Practice
+
+- 設計句型替換練習。
+- 設計填空練習。
+- 設計語序或句型組合練習。
+- 從簡單到較複雜。
+- 提供教師指導語及標準答案。
+
+第三階段：應用 Production
+
+- 設計生活化情境對話。
+- 讓學生實際使用目標語法。
+- 可以採用兩人對話、角色扮演或資訊交換活動。
+- 提供學生任務及評量重點。
+
+第四階段：延伸 Extension
+
+- 設計不同情境的語法應用。
+- 鼓勵學生連結個人生活經驗。
+- 比較相似句型或延伸語用功能。
+- 提供課後練習或自主學習任務。
+
+【六、簡報逐頁設計】
+
+請依照${time}的教學時間安排合理頁數及活動時間。
+
+每頁必須包含：
+- 投影片標題
+- 教學目標
+- 學生看到的教材內容
+- 教師教學指導語
+- 圖片或視覺設計建議
+
+簡報應包含：
+
+1. 情境導入
+2. 語法點與核心意義
+3. 句型結構
+4. 生活化例句
+5. 相似語法比較
+6. 常見錯誤分析
+7. 操練活動
+8. 情境溝通應用
+9. 延伸活動
+10. 教學總結
+
+請依照教學時間調整內容，不要讓活動過多而無法完成。
+
+【七、互動評量】
+
+請設計：
+- 兩題選擇題。
+- 兩題填空題。
+- 一題句型改寫題。
+- 一題生活情境造句題。
+- 一個口語互動任務。
+
+每題都要提供：
+1. 正確答案。
+2. 解答理由。
+3. 學生可能出現的錯誤。
+4. 教師回饋建議。
+
+【八、教師教材品質審核表】
+
+請提供以下檢核項目：
+
+□ 語法意義是否正確
+□ 句型結構是否正確
+□ 使用條件及限制是否清楚
+□ 教師提供的例句是否自然
+□ 例句是否符合學習者程度
+□ 是否使用臺灣繁體中文
+□ 是否符合指定的分級標準
+□ 是否有適當的語法比較
+□ 練習題是否有明確答案
+□ 是否包含實際溝通活動
+□ 教學時間是否合理
+□ 圖片是否能幫助學生理解語法
+
+無法確認的項目請標示「需要教師查證」，不可自行捏造。
+
+【九、最終輸出格式】
+
+請依序輸出：
+
+A. 語法分析
+B. 程度適切性檢核
+C. 語法比較與常見錯誤
+D. 完整簡報逐頁內容
+E. 四階段教學活動
+F. 練習題與答案解析
+G. 教師教材品質審核表
+
+請使用繁體中文及臺灣華語。
+
+內容必須完整、正確、適合教師直接編輯使用。
+
+不要只提供簡報大綱，必須提供每一頁可以直接放入投影片的具體內容。
+
+請開始製作。`;
+
+document.getElementById("result").textContent=prompt;
+
 }
 
-async function copyPrompt() {
-  const result = document.getElementById("result").textContent;
-  if (!result || result === "產生的提示詞會顯示在這裡。") {
-    alert("請先產生提示詞！");
-    return;
-  }
-  try {
-    await navigator.clipboard.writeText(result);
-    alert("提示詞已複製！");
-  } catch (error) {
-    alert("複製失敗，請手動選取文字並按 Ctrl+C。");
-  }
+async function copyPrompt(){
+
+const result=document.getElementById("result").textContent;
+
+if(!result||result==="產生的提示詞會顯示在這裡。"){
+alert("請先產生提示詞！");
+return;
 }
 
-function resetForm() {
-  document.getElementById("grammar").value = "";
-  document.getElementById("example").value = "";
-  document.getElementById("level").selectedIndex = 0;
-  document.getElementById("scene").value = "";
-  document.getElementById("time").selectedIndex = 0;
-  document.getElementById("other").value = "";
-  document.getElementById("result").textContent = "產生的提示詞會顯示在這裡。";
+if(navigator.clipboard&&window.isSecureContext){
+
+try{
+await navigator.clipboard.writeText(result);
+alert("提示詞已成功複製！");
+}catch(error){
+fallbackCopy(result);
 }
+
+}else{
+fallbackCopy(result);
+}
+
+}
+
+function fallbackCopy(text){
+
+const area=document.createElement("textarea");
+area.value=text;
+area.style.position="fixed";
+area.style.opacity="0";
+
+document.body.appendChild(area);
+area.select();
+
+try{
+document.execCommand("copy");
+alert("提示詞已複製！");
+}catch(error){
+alert("複製失敗，請手動選取文字並按 Ctrl+C。");
+}
+
+document.body.removeChild(area);
+
+}
+
+function resetForm(){
+
+document.getElementById("grammar").value="";
+document.getElementById("example").value="";
+document.getElementById("level").selectedIndex=0;
+document.getElementById("scene").value="";
+document.getElementById("time").selectedIndex=0;
+document.getElementById("other").value="";
+
+document.getElementById("result").textContent="產生的提示詞會顯示在這裡。";
+
+}
+
 </script>
+
 </body>
 </html>
