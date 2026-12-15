@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOOL 07｜AI 學習診斷與補救教學</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:30px 15px;
+  font-family:"Noto Sans TC",sans-serif;
+  background:#f3f6fa;
+  color:#263746;
+}
+.container{
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #0000000d;
+}
+h1{color:#193b50;margin-bottom:8px}
+.subtitle{color:#64748b;margin-bottom:25px}
+label{
+  display:block;
+  font-weight:bold;
+  margin:18px 0 7px;
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  font-size:15px;
+  font-family:inherit;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+  border:0;
+  padding:13px 22px;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:18px;
+}
+.primary{background:#193b50;color:white}
+.secondary{background:#e8eef3;color:#193b50}
+#result{
+  display:none;
+  margin-top:25px;
+  padding:18px;
+  background:#f5f8fb;
+  border-radius:10px;
+}
+#prompt{
+  white-space:pre-wrap;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.back{display:inline-block;margin-bottom:20px;color:#37647c}
+</style>
+</head>
+<body>
+<div class="container">
+
+<a class="back" href="index.html">← 返回首頁</a>
+
+<h1>TOOL 07｜AI 學習診斷與補救教學</h1>
+<p class="subtitle">分析學生的華語學習問題，找出錯誤原因，設計個別化補救教學。</p>
+
+<label>教學主題</label>
+<input id="topic" placeholder="例如：餐廳點餐、日常生活">
+
+<label>學習者程度</label>
+<select id="level">
+<option>A1 初級</option>
+<option>A2 初級</option>
+<option>B1 中級</option>
+<option>B2 中級</option>
+<option>C1 高級</option>
+</select>
+
+<label>評量類型</label>
+<select id="type">
+<option>生詞測驗</option>
+<option>語法測驗</option>
+<option>閱讀理解</option>
+<option>聽力理解</option>
+<option>口語表達</option>
+<option>綜合評量</option>
+</select>
+
+<label>學生題目與作答內容</label>
+<textarea id="answers" placeholder="請貼上題目、學生答案，以及正確答案（如果知道的話）。"></textarea>
+
+<label>學生主要錯誤或困難</label>
+<textarea id="problems" placeholder="例如：常常混淆「想」和「要」，不會使用完整句子。"></textarea>
+
+<label>希望補救的教學時間</label>
+<select id="time">
+<option>10 分鐘</option>
+<option>15 分鐘</option>
+<option>20 分鐘</option>
+<option>30 分鐘</option>
+</select>
+
+<label>其他教學需求</label>
+<textarea id="extra" placeholder="例如：使用簡單中文、提供生活化例句、增加互動練習。"></textarea>
+
+<button class="primary" onclick="generatePrompt()">產生診斷提示詞</button>
+
+<div id="result">
+<h3>AI 學習診斷提示詞</h3>
+<div id="prompt"></div>
+<button class="secondary" onclick="copyPrompt()">複製提示詞</button>
+</div>
+
+</div>
+
+<script>
+function generatePrompt(){
+ const topic=document.getElementById("topic").value.trim();
+ const level=document.getElementById("level").value;
+ const type=document.getElementById("type").value;
+ const answers=document.getElementById("answers").value.trim();
+ const problems=document.getElementById("problems").value.trim();
+ const time=document.getElementById("time").value;
+ const extra=document.getElementById("extra").value.trim();
+
+ if(!topic || !answers){
+  alert("請至少填寫教學主題，以及學生題目與作答內容！");
+  return;
+ }
+
+ const prompt=`【角色】
+你是一位專業的華語作為第二語言教師、語言評量專家及補救教學設計者。
+
+【教學資料】
+教學主題：${topic}
+學習者程度：${level}
+評量類型：${type}
+學生題目與作答：
+${answers}
+學生主要錯誤或困難：
+${problems || "請根據學生作答自行分析"}
+補救教學時間：${time}
+其他需求：${extra || "無"}
+
+【任務一：學習診斷】
+1. 判斷學生答對與答錯的地方。
+2. 找出學生的具體錯誤。
+3. 分析可能的錯誤原因。
+4. 判斷學生可能尚未掌握的知識或能力。
+5. 區分偶發錯誤與可能持續出現的學習問題。
+6. 若資料不足，請明確指出，不要自行假設學生的能力。
+
+【任務二：補救教學設計】
+1. 根據診斷結果提出教學目標。
+2. 安排適合${level}學生的補救教學活動。
+3. 使用簡單、清楚的繁體中文。
+4. 提供生活化例句及教學說明。
+5. 教學活動總時間控制在${time}。
+
+【任務三：補救練習】
+1. 設計5題由簡單到困難的練習。
+2. 題型要符合${type}。
+3. 每題提供正確答案及簡單解析。
+4. 練習內容要針對學生實際出現的錯誤。
+5. 不要只重複原本的題目。
+
+【任務四：學習成效檢核】
+1. 設計3題新的檢核題。
+2. 說明如何判斷學生是否真正理解。
+3. 提供教師後續教學建議。
+
+【輸出格式】
+一、學生學習診斷
+二、錯誤原因分析
+三、補救教學目標
+四、補救教學流程與時間
+五、5題補救練習與答案
+六、3題學習成效檢核
+七、教師後續建議
+
+請以專業華語教師的角度進行分析，所有練習必須符合學生程度。`;
+
+ document.getElementById("prompt").textContent=prompt;
+ document.getElementById("result").style.display="block";
+}
+
+function copyPrompt(){
+ const text=document.getElementById("prompt").textContent;
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text)
+   .then(()=>alert("提示詞已複製！"))
+   .catch(()=>fallbackCopy(text));
+ }else{
+  fallbackCopy(text);
+ }
+}
+
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ try{
+  document.execCommand("copy");
+  alert("提示詞已複製！");
+ }catch(e){
+  alert("複製失敗，請手動選取文字複製。");
+ }
+ area.remove();
+}
+</script>
+</body>
+</html>
