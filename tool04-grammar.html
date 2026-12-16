@@ -22,89 +22,41 @@ header{
 }
 header h1{margin:0;font-size:25px}
 header p{margin:8px 0 0;color:#d9e6ee}
-main{
-  max-width:900px;
-  margin:30px auto;
-  padding:0 18px;
-}
+main{max-width:900px;margin:30px auto;padding:0 18px}
 .card{
-  background:white;
-  padding:25px;
-  border-radius:14px;
-  margin-bottom:20px;
-  box-shadow:0 3px 12px #20304012;
+  background:white;padding:25px;border-radius:14px;
+  margin-bottom:20px;box-shadow:0 3px 12px #20304012;
 }
 h2{font-size:20px;color:#193b50;margin-top:0}
 h3{font-size:16px;color:#31566d}
-label{
-  display:block;
-  font-weight:bold;
-  margin:15px 0 6px;
-}
+label{display:block;font-weight:bold;margin:15px 0 6px}
 input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #ccd7df;
-  border-radius:8px;
-  font-size:15px;
-  font-family:inherit;
-  background:white;
+  width:100%;padding:12px;border:1px solid #ccd7df;
+  border-radius:8px;font-size:15px;font-family:inherit;background:white;
 }
 textarea{min-height:85px;resize:vertical}
 button{
-  border:0;
-  border-radius:8px;
-  padding:12px 20px;
-  cursor:pointer;
-  font-size:15px;
-  font-weight:bold;
+  border:0;border-radius:8px;padding:12px 20px;
+  cursor:pointer;font-size:15px;font-weight:bold;
 }
-.primary{
-  background:#193b50;
-  color:white;
-  width:100%;
-  margin-top:22px;
-}
-.secondary{
-  background:#e5edf2;
-  color:#193b50;
-}
+.primary{background:#193b50;color:white;width:100%;margin-top:22px}
+.secondary{background:#e5edf2;color:#193b50}
 button:hover{opacity:.85}
 .result{
-  display:none;
-  white-space:pre-wrap;
-  background:#f5f8fa;
-  border:1px solid #dce5eb;
-  padding:18px;
-  border-radius:9px;
+  display:none;white-space:pre-wrap;background:#f5f8fa;
+  border:1px solid #dce5eb;padding:18px;border-radius:9px;
   overflow-wrap:anywhere;
 }
 .tag{
-  display:inline-block;
-  background:#e7f0f5;
-  color:#193b50;
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:13px;
-  margin-bottom:10px;
+  display:inline-block;background:#e7f0f5;color:#193b50;
+  padding:4px 10px;border-radius:20px;font-size:13px;margin-bottom:10px;
 }
-.actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
 .actions button{flex:1}
 .hint{color:#70808b;font-size:13px}
-footer{
-  text-align:center;
-  padding:25px;
-  color:#71808a;
-  font-size:13px;
-}
+footer{text-align:center;padding:25px;color:#71808a;font-size:13px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -117,7 +69,7 @@ footer{
 <section class="card">
   <span class="tag">STEP 01</span>
   <h2>輸入語法教學資料</h2>
-  <p>請輸入想要教學的華語語法，系統會幫你整理成 AI 教學分析提示詞。</p>
+  <p>輸入語法點與例句，系統將產生完整的 AI 語法分析及視覺教材設計提示詞。</p>
 
   <label>語法點 *</label>
   <input id="grammar" placeholder="例如：想＋動詞">
@@ -127,11 +79,18 @@ footer{
 
   <label>學習者程度</label>
   <select id="level">
-    <option>A1 初級</option>
-    <option>A2 初級</option>
-    <option>B1 中級</option>
-    <option>B2 中高級</option>
-    <option>C1 高級</option>
+    <option>TBCL 第一級</option>
+    <option>TBCL 第二級</option>
+    <option>TBCL 第三級</option>
+    <option>TBCL 第四級</option>
+    <option>TBCL 第五級</option>
+    <option>TBCL 第六級</option>
+    <option>CEFR A1 初級</option>
+    <option>CEFR A2 初級</option>
+    <option>CEFR B1 中級</option>
+    <option>CEFR B2 中高級</option>
+    <option>CEFR C1 高級</option>
+    <option>CEFR C2 精通級</option>
   </select>
 
   <label>教學情境</label>
@@ -172,7 +131,7 @@ footer{
 <section class="card" id="outputSection" style="display:none">
   <span class="tag">STEP 02</span>
   <h2>AI 語法教學分析提示詞</h2>
-  <p>以下內容可以直接複製到 ChatGPT，請 AI 進行完整分析。</p>
+  <p>複製以下內容，貼到 ChatGPT 進行完整的語法教學分析。</p>
   <div class="result" id="result"></div>
   <div class="actions">
     <button class="primary" onclick="copyPrompt()">複製完整提示詞</button>
@@ -188,7 +147,7 @@ footer{
   <p>② 選擇學生程度與教學情境。</p>
   <p>③ 按下「產生語法教學提示詞」。</p>
   <p>④ 複製提示詞並貼到 ChatGPT。</p>
-  <p>⑤ 由 AI 分析圖片或影片是否適合呈現該語法。</p>
+  <p>⑤ 由 AI 分析語法、判斷視覺媒介及設計教學活動。</p>
 </section>
 
 </main>
@@ -215,91 +174,245 @@ function generate(){
   const visual = document.getElementById("visual").value;
   const extra = document.getElementById("extra").value.trim() || "無";
 
-  finalPrompt = `【角色】
-你是一位具有華語作為第二語言教學經驗的專業教師、視覺教材設計者及 AI 提示詞設計師。
+  finalPrompt = `【角色設定】
 
-【教學資料】
+你是一位具有華語作為第二語言教學經驗的專業教師、語法分析者、視覺教材設計者及 AI 圖像提示詞設計師。
+
+你的任務不是單純將語法轉換成圖片，而是先分析語法的語言特徵，再判斷視覺媒介是否能有效協助學生理解。
+
+【一、教學基本資料】
+
 語法點：${grammar}
 教學例句：${example}
 學習者程度：${level}
 教學情境：${scene}
-教學時間：${duration}
-視覺形式：${visual}
-其他需求：${extra}
+預計教學時間：${duration}
+希望使用的視覺形式：${visual}
+其他教學需求：${extra}
 
-【任務一：語法分析】
-請先分析這個語法點：
-1. 說明語法的基本意思與使用情境。
-2. 分析例句的結構與語法功能。
-3. 判斷此語法是否適合透過圖片或影片教學。
-4. 說明單張圖片是否足以呈現語法意思。
-5. 如果需要動作變化或時間順序，請說明是否需要影片。
-6. 如果圖片與影片都不適合，請提出其他教學方式。
+【二、語法結構與語言分析】
 
-【任務二：視覺教學適用性判斷】
-請從以下四種結果中選擇：
-A. 適合使用圖片
-B. 適合使用影片
-C. 圖片與影片皆適合
-D. 不建議單純使用圖片或影片
+請先完整分析目標語法：
 
-請提供明確的判斷理由，不要為了產生圖片而勉強具象化語法。
+1. 說明語法的核心意義及功能。
+2. 分析句型結構，標示各個語法成分。
+3. 說明語法在句子中的位置及使用方式。
+4. 分析語法的語意、語用及使用條件。
+5. 說明可以搭配哪些詞語或句型。
+6. 說明是否有使用限制或不能使用的情況。
+7. 分析教師提供的例句是否自然、正確。
+8. 如果例句不自然或有錯誤，請先修正並說明原因。
+9. 提供容易混淆的相似語法，並比較差異。
+10. 列出初學者可能產生的語法錯誤。
 
-【任務三：設計視覺教學策略】
-如果適合圖片：
-1. 描述畫面中的人物、物品、動作與場景。
-2. 說明圖片如何呈現語法結構。
-3. 必要時使用前後對比圖或分格圖片。
+不可只根據語法名稱猜測其意思，必須依照實際句型進行分析。
 
-如果適合影片：
-1. 設計5至10秒的短影片。
-2. 描述影片開始、過程與結尾。
-3. 說明人物動作如何呈現語法意思。
-4. 確保畫面連續且容易理解。
+【三、學習者程度檢核】
 
-如果不適合：
-提出情境對話、時間軸、前後對比或其他教學策略。
+請依照指定程度分析教材難度：
 
-【任務四：產生 AI 圖像提示詞】
-如果適合圖片，請提供一段可直接使用的英文 Image Generator Prompt。
+1. 判斷語法解釋是否符合學習者程度。
+2. 檢查例句中的詞彙是否容易理解。
+3. 檢查句子長度及結構是否過於複雜。
+4. 說明學生可能需要先學會哪些詞彙或語法。
+5. 提供適合該程度的簡單語法說明。
+6. 如果有超出程度的內容，請提出簡化方式。
 
-要求：
-1. 畫面符合語法真正的意思。
-2. 使用自然的生活情境。
-3. 人物動作清楚且容易辨認。
-4. 適合${level}華語學習者。
-5. 不需要文字、字幕或水印。
-6. 適合數位教材使用。
+如果使用 TBCL，請注意 TBCL 是獨立的能力基準，不可直接將它與 CEFR、TOCFL 或 HSK 級別視為相同。
 
-【任務五：產生 AI 影片提示詞】
-如果適合影片，請提供一段可直接使用的英文 Video Generator Prompt。
+如果無法查證官方語法分級，請標示「尚待查證」，不可自行編造官方分級。
 
-要求：
-1. 影片長度5至10秒。
-2. 描述開始、過程及結尾。
-3. 動作自然且連貫。
-4. 能清楚呈現目標語法。
-5. 不需要字幕或文字。
+【四、視覺媒介適用性判斷】
 
-【任務六：華語課堂教學應用】
-請提供：
-1. 教師如何使用視覺教材介紹語法。
-2. 三個適合${level}學習者的例句。
-3. 一個簡單的理解問題。
-4. 一個學生可以進行的口語練習。
-5. 一個常見錯誤及修正方法。
-6. ${duration}的簡易教學流程。
+請比較以下四種方式：
 
-【輸出格式】
-一、語法分析
-二、視覺教學適用性判斷
-三、視覺教學策略
-四、AI 圖像生成提示詞（若適用）
-五、AI 影片生成提示詞（若適用）
-六、華語課堂教學應用
+A. 單張圖片：
+適合呈現人物、物品、地點、狀態及明確的情境關係。
 
-請使用繁體中文說明，英文提示詞除外。
-內容必須具體、正確，符合華語作為第二語言的教學需求。`;
+B. 連續情境圖片：
+適合呈現事件順序、動作過程、前後變化及句型之間的關係。
+
+C. 短影片：
+適合呈現動作、時間變化、持續過程、互動及動態事件。
+
+D. 非視覺教學：
+適合抽象語法、語氣、態度、語用條件及需要語境才能理解的語法。
+
+請逐項分析：
+
+1. 哪一種方式最適合呈現本次語法？
+2. 為什麼這種方式最有效？
+3. 其他媒介有哪些限制？
+4. 如果只使用單張圖片，可能產生什麼理解錯誤？
+5. 是否需要搭配教師說明、例句或情境對話？
+6. 如果視覺媒介無法清楚呈現語法，應如何替代？
+
+最後請從以下結果選擇一項：
+
+- 最適合單張圖片
+- 最適合連續情境圖片
+- 最適合短影片
+- 圖片與影片皆適合
+- 不建議單純使用視覺媒介
+
+請提出明確理由，不要為了製作圖片或影片而勉強具象化語法。
+
+【五、視覺教材設計方案】
+
+依照前面的分析結果設計教材。
+
+如果適合圖片，請說明：
+
+1. 畫面中的人物及物品。
+2. 人物正在做什麼。
+3. 場景與生活情境。
+4. 人物動作及表情。
+5. 最重要的語法視覺線索。
+6. 畫面如何呈現句型中的各個成分。
+7. 是否需要前後對比或分格圖片。
+8. 哪些畫面元素應該避免。
+9. 如何將圖片與教學例句連結。
+
+如果適合影片，請說明：
+
+1. 影片長度約 5 至 10 秒。
+2. 開始、過程、變化及結尾。
+3. 人物動作如何呈現語法意義。
+4. 鏡頭是否需要移動。
+5. 哪一個畫面最能呈現目標語法。
+
+如果不適合視覺教材，請提出其他有效的教學設計。
+
+【六、AI 圖像生成提示詞】
+
+如果適合圖片，請提供一段完整的英文 AI Image Prompt。
+
+必須包含：
+
+- Main subject
+- Character and action
+- Environment and context
+- Grammar-related visual cues
+- Facial expression and body language
+- Composition and camera angle
+- Lighting and visual clarity
+- Educational illustration style
+- Appropriate visual complexity
+
+額外限制：
+
+1. 圖片必須符合語法真正的意思。
+2. 不可以只畫出人物或物品，卻沒有呈現語法關係。
+3. 如果語法涉及時間、意願或比較，應以適當的情境線索呈現。
+4. 不要加入不必要的背景物品。
+5. 不要出現文字、字幕、Logo 或水印。
+6. 不可使用錯誤動作或表情誤導學生。
+7. 畫面必須適合華語教學教材。
+
+如果不適合圖片，請說明不提供提示詞的理由。
+
+【七、AI 影片生成提示詞】
+
+如果適合影片，請提供完整的英文 AI Video Prompt。
+
+影片長度約 5 至 10 秒，依照以下順序設計：
+
+Scene 1：開始畫面。
+Scene 2：人物或事件的主要動作。
+Scene 3：動作或情境變化。
+Scene 4：最後呈現的結果。
+
+另外說明：
+
+1. 人物如何移動。
+2. 鏡頭如何呈現。
+3. 動作是否連續自然。
+4. 哪一個畫面最能呈現語法意思。
+5. 是否需要固定鏡頭。
+6. 如何避免影片產生不合理的動作。
+
+如果不適合影片，請說明原因，不要強迫產生影片提示詞。
+
+【八、華語課堂教學應用】
+
+請設計一套符合${level}程度的教學活動。
+
+請依照以下流程：
+
+1. Presentation（呈現與引導）
+利用圖片、影片或生活情境介紹語法，說明教師如何引導學生觀察。
+
+2. Practice（操練）
+設計兩題簡單的選擇或填空練習，並提供答案與解釋。
+
+3. Production（應用）
+設計一個學生可以進行的口語練習，讓學生自己使用目標語法造句。
+
+4. Extension（延伸）
+提供一個可以延伸到其他生活情境的活動。
+
+另外請提供：
+
+- 三個適合學習者程度的例句。
+- 一個簡單的理解問題。
+- 一個常見錯誤。
+- 教師如何修正學生的錯誤。
+- 各階段所需時間。
+
+所有活動時間加總必須符合${duration}。
+
+【九、替代教學策略】
+
+如果圖片或影片無法有效呈現語法，請提出替代方法，例如：
+
+- 情境對話
+- 例句比較
+- 句型替換練習
+- 時間軸
+- 前後情境對比
+- 教師動作示範
+- 學生生活經驗分享
+
+請說明為什麼替代方法比單純圖片更有效。
+
+【十、教師教材品質檢核】
+
+請逐項檢查：
+
+□ 語法意義是否正確
+□ 句型結構是否正確
+□ 例句是否自然
+□ 語法使用條件是否清楚
+□ 是否符合學習者程度
+□ 是否有超出程度的詞彙
+□ 圖片是否呈現真正的語法關係
+□ 人物動作是否清楚
+□ 視覺媒介是否選擇適當
+□ 教學活動是否能讓學生實際使用語法
+□ 練習題及答案是否正確
+□ 教學時間是否合理
+
+無法確認的項目請標示「需要教師查證」。
+
+【十一、最終輸出格式】
+
+請依序輸出：
+
+A. 語法結構與語言分析
+B. 學習者程度檢核
+C. 視覺媒介適用性判斷
+D. 視覺教材設計方案
+E. AI 圖像生成提示詞
+F. AI 影片生成提示詞
+G. 華語課堂教學應用
+H. 替代教學策略
+I. 教師教材品質檢核
+
+請使用繁體中文說明，英文圖像及影片提示詞除外。
+
+請提供具體、可操作的內容，不要只給簡短大綱。
+
+重要：請先確認語法結構及例句正確，再判斷視覺媒介是否適合。不可為了完成所有項目而勉強將抽象語法具象化。`;
 
   document.getElementById("result").textContent = finalPrompt;
   document.getElementById("outputSection").style.display = "block";
@@ -308,9 +421,12 @@ D. 不建議單純使用圖片或影片
 }
 
 async function copyPrompt(){
+  if(!finalPrompt) return;
+
   try{
     await navigator.clipboard.writeText(finalPrompt);
-    document.getElementById("copyStatus").textContent = "✓ 已成功複製！可以貼到 ChatGPT 使用。";
+    document.getElementById("copyStatus").textContent =
+      "✓ 已成功複製！可以貼到 ChatGPT 使用。";
   }catch(e){
     const area = document.createElement("textarea");
     area.value = finalPrompt;
@@ -318,16 +434,22 @@ async function copyPrompt(){
     area.select();
     document.execCommand("copy");
     area.remove();
-    document.getElementById("copyStatus").textContent = "✓ 已複製提示詞！";
+    document.getElementById("copyStatus").textContent =
+      "✓ 已複製提示詞！";
   }
 }
 
 function resetForm(){
   document.getElementById("grammar").value = "";
   document.getElementById("example").value = "";
+  document.getElementById("level").selectedIndex = 0;
+  document.getElementById("scene").selectedIndex = 0;
+  document.getElementById("duration").selectedIndex = 1;
+  document.getElementById("visual").selectedIndex = 0;
   document.getElementById("extra").value = "";
   document.getElementById("outputSection").style.display = "none";
   document.getElementById("copyStatus").textContent = "";
+  finalPrompt = "";
   window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
