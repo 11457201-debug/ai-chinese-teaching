@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOOL 08｜AI 漢字學習助手</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   padding:30px 15px;
@@ -14,6 +16,7 @@ body{
   background:#f3f6fa;
   color:#263746;
 }
+
 .container{
   max-width:850px;
   margin:auto;
@@ -22,13 +25,17 @@ body{
   border-radius:16px;
   box-shadow:0 4px 18px #0000000d;
 }
+
 h1{color:#193b50;margin-bottom:8px}
-.subtitle{color:#64748b;margin-bottom:25px}
+h2{color:#193b50;font-size:19px;margin-top:25px}
+.subtitle{color:#64748b;margin-bottom:25px;line-height:1.8}
+
 label{
   display:block;
   font-weight:bold;
   margin:18px 0 7px;
 }
+
 input,select,textarea{
   width:100%;
   padding:12px;
@@ -37,17 +44,24 @@ input,select,textarea{
   font-size:15px;
   font-family:inherit;
 }
+
 textarea{min-height:90px;resize:vertical}
+
 button{
   border:0;
   padding:13px 22px;
   border-radius:8px;
-  font-size:16px;
+  font-size:15px;
   cursor:pointer;
   margin-top:18px;
+  font-family:inherit;
 }
+
 .primary{background:#193b50;color:white}
 .secondary{background:#e8eef3;color:#193b50}
+
+button:hover{opacity:.88}
+
 #result{
   display:none;
   margin-top:25px;
@@ -55,35 +69,64 @@ button{
   background:#f5f8fb;
   border-radius:10px;
 }
+
 #prompt{
   white-space:pre-wrap;
   line-height:1.8;
   overflow-wrap:anywhere;
 }
-.back{display:inline-block;margin-bottom:20px;color:#37647c}
+
+.back{
+  display:inline-block;
+  margin-bottom:20px;
+  color:#37647c;
+  text-decoration:none;
+}
+
+.note{
+  color:#64748b;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.section{
+  border-top:1px solid #e5eaf0;
+  margin-top:24px;
+  padding-top:10px;
+}
+
 </style>
 </head>
+
 <body>
 <div class="container">
 
 <a class="back" href="index.html">← 返回首頁</a>
 
 <h1>TOOL 08｜AI 漢字學習助手</h1>
-<p class="subtitle">運用 AI 分析漢字字形、部件與筆順，設計適合華語學習者的漢字教學活動。</p>
 
-<label>教學漢字</label>
+<p class="subtitle">
+運用 AI 分析漢字字形、部件、筆順與詞語，
+設計符合華語學習者程度的漢字教學活動，
+並透過練習與錯誤診斷提升學生的漢字能力。
+</p>
+
+<div class="section">
+<h2>一、基本教學資料</h2>
+
+<label for="character">教學漢字</label>
 <input id="character" placeholder="例如：學、吃、喝、家">
 
-<label>學習者程度</label>
+<label for="level">學習者程度</label>
 <select id="level">
 <option>A1 初級</option>
 <option>A2 初級</option>
 <option>B1 中級</option>
-<option>B2 中級</option>
+<option>B2 中高級</option>
 <option>C1 高級</option>
 </select>
 
-<label>教學語言</label>
+<label for="language">教學語言</label>
 <select id="language">
 <option>繁體中文＋英文</option>
 <option>簡單繁體中文</option>
@@ -91,117 +134,354 @@ button{
 <option>繁體中文＋印尼文</option>
 <option>繁體中文＋日文</option>
 </select>
+</div>
 
-<label>教學重點</label>
+<div class="section">
+<h2>二、漢字教學內容</h2>
+
+<label for="focus">教學重點</label>
 <select id="focus">
 <option>漢字字形與字義</option>
 <option>部首與部件分析</option>
 <option>筆順與書寫教學</option>
 <option>形近字比較</option>
+<option>詞彙與例句延伸</option>
 <option>綜合漢字教學</option>
 </select>
 
-<label>教學時間</label>
+<label for="comparison">想比較的形近字（選填）</label>
+<input id="comparison" placeholder="例如：己、已、巳">
+
+<label for="time">教學時間</label>
 <select id="time">
 <option>10 分鐘</option>
 <option>15 分鐘</option>
 <option>20 分鐘</option>
 <option>30 分鐘</option>
 </select>
+</div>
 
-<label>其他教學需求</label>
-<textarea id="extra" placeholder="例如：提供生活化例詞、簡單例句、常見錯誤。"></textarea>
+<div class="section">
+<h2>三、學生學習需求</h2>
+
+<label for="difficulty">學生容易遇到的困難</label>
+<textarea id="difficulty" placeholder="例如：容易寫錯筆順、混淆形近字、記不住部首。"></textarea>
+
+<label for="extra">其他教學需求</label>
+<textarea id="extra" placeholder="例如：提供生活化例詞、簡單例句、常見錯誤及圖片建議。"></textarea>
+</div>
+
+<div class="section">
+<h2>四、產生 AI 漢字教學提示詞</h2>
+
+<p class="note">
+完成設定後，按下產生提示詞，再複製到 ChatGPT，
+即可取得完整的漢字教學分析與教材設計。
+</p>
 
 <button class="primary" onclick="generatePrompt()">產生漢字教學提示詞</button>
+<button class="secondary" onclick="copyPrompt()">複製提示詞</button>
 
 <div id="result">
 <h3>AI 漢字教學提示詞</h3>
 <div id="prompt"></div>
-<button class="secondary" onclick="copyPrompt()">複製提示詞</button>
+<button class="secondary" onclick="copyPrompt()">再次複製提示詞</button>
+</div>
+
+<p class="note" id="status"></p>
+</div>
+
+<div class="section">
+<h2>五、工具設計原則</h2>
+<p class="note">
+本工具結合漢字知識分析與第二語言教學設計，
+不只介紹漢字的字形與字義，也協助教師找出學生容易混淆的部分，
+進一步設計書寫、辨識及詞彙應用練習。
+</p>
 </div>
 
 </div>
 
 <script>
 function generatePrompt(){
+
  const character=document.getElementById("character").value.trim();
  const level=document.getElementById("level").value;
  const language=document.getElementById("language").value;
  const focus=document.getElementById("focus").value;
+ const comparison=document.getElementById("comparison").value.trim();
  const time=document.getElementById("time").value;
+ const difficulty=document.getElementById("difficulty").value.trim();
  const extra=document.getElementById("extra").value.trim();
 
  if(!character){
   alert("請先輸入要教學的漢字！");
+  document.getElementById("character").focus();
   return;
  }
 
- const prompt=`【角色】
-你是一位專業的華語作為第二語言教師、漢字教學專家及教材設計者。
+ const prompt=`【角色設定】
 
-【教學資料】
+你是一位專業的華語作為第二語言教師、漢字學專家、漢字教學設計者及數位教材編輯者。
+
+你的任務是針對教師提供的漢字，進行正確、完整且適合外籍華語學習者的漢字分析，並設計可以直接應用於課堂的教學活動。
+
+請注意：
+1. 使用正體中文及台灣華語標準字形。
+2. 不要編造漢字字源、部首意義或筆順。
+3. 必須區分可確認的資料與推測。
+4. 說明內容應符合學生的語言程度。
+5. 不要只提供知識，要轉化成學生能理解及操作的學習活動。
+
+【一、教學基本資料】
+
 教學漢字：${character}
 學習者程度：${level}
 教學語言：${language}
 教學重點：${focus}
+指定比較字：${comparison || "請由 AI 選擇容易混淆的形近字"}
 教學時間：${time}
+學生常見困難：${difficulty || "請根據漢字特性分析可能的學習困難"}
 其他需求：${extra || "無"}
 
-【任務一：漢字基本分析】
-1. 說明漢字的基本意義。
-2. 說明正確讀音及注音、漢語拼音。
-3. 分析部首與可辨識的字形部件。
-4. 說明字形結構，例如左右、上下或獨體字。
-5. 若涉及字源，請區分有可靠依據的字源資料與現代字形分析，不要自行編造。
+【二、漢字基本資料分析】
 
-【任務二：筆順與書寫教學】
-1. 提供正確筆畫數。
-2. 依照標準繁體中文書寫規範說明筆順。
-3. 逐筆說明書寫方向與位置。
-4. 提醒學生常見的書寫錯誤。
-5. 若無法確認筆順或字形細節，請明確標示需要查證。
-6. 不得只用文字宣稱已提供實際筆順動畫或圖片。
+請針對每個教學漢字提供：
 
-【任務三：詞語與例句】
-1. 提供5個常見詞語。
-2. 提供3個符合${level}程度的生活化例句。
-3. 提供簡單的詞語解釋。
-4. 如有容易混淆的形近字，請提供比較。
+1. 正確漢字。
+2. 注音符號。
+3. 漢語拼音及聲調。
+4. 詞性及基本意思。
+5. 常見使用情境。
+6. 繁體字形及必要時的簡繁差異。
 
-【任務四：漢字練習】
-1. 設計3題字形辨識題。
-2. 設計2題詞語填空題。
-3. 設計1題造句練習。
-4. 每題提供答案與簡單解析。
+如果漢字具有多音字或多義字的情況，請分別列出不同讀音、意思及使用例子，不可只提供其中一種。
 
-【任務五：教學活動】
-請設計一份${time}的漢字教學流程，包含：
-1. 漢字呈現。
-2. 字形觀察。
-3. 筆順示範。
-4. 學生書寫。
-5. 學習檢核。
+【三、漢字結構與部件分析】
 
-【輸出格式】
+請深入分析漢字的字形：
+
+1. 說明漢字屬於左右、上下、半包圍、全包圍或獨體結構。
+2. 找出部首及其位置。
+3. 分析可以辨識的字形部件。
+4. 說明部件在字形中的作用。
+5. 如果部件具有表意或表音功能，請說明其可能的作用。
+6. 提供容易記憶的字形觀察方式。
+
+特別注意：
+部首、部件與一般字形組成部分並不完全相同，不可將所有部件都當成部首。
+如果無法確認某個部件的歷史來源，請以現代字形分析為主，不要自行編造字源故事。
+
+【四、筆畫與筆順教學】
+
+請提供：
+
+1. 正確筆畫數。
+2. 每一筆的筆畫名稱。
+3. 標準繁體中文筆順。
+4. 書寫方向及位置說明。
+5. 書寫時需要注意的地方。
+6. 學生常見的筆順錯誤。
+7. 容易寫錯或遺漏的筆畫。
+
+請依照台灣繁體中文書寫規範分析。
+
+若涉及不確定的筆順或筆畫數，請標示「尚待查證」，不可猜測。
+
+若無法提供實際筆順動畫或字形圖片，請改以文字步驟及教師示範建議呈現，不可假裝已經產生動畫。
+
+【五、形近字與易混淆字比較】
+
+請找出2至3個容易與教學漢字混淆的字。
+
+如果教師有指定比較字，優先使用指定字。
+
+請使用表格比較：
+
+1. 漢字。
+2. 字形差異。
+3. 讀音。
+4. 字義。
+5. 常見詞語。
+6. 容易混淆的原因。
+7. 記憶方法。
+
+另外設計3題形近字辨識練習，讓學生判斷正確字形及使用情境。
+
+【六、詞彙與生活應用】
+
+請提供：
+
+1. 5個常見詞語。
+2. 每個詞語的詞性及簡單解釋。
+3. 每個詞語的漢語拼音。
+4. 3個符合${level}程度的生活化例句。
+5. 每個例句的簡單翻譯或說明。
+6. 常見搭配詞。
+7. 容易使用錯誤的情況。
+
+請避免提供不自然或不常見的詞語。
+
+【七、漢字記憶策略】
+
+請根據漢字特性提供適合的記憶方式：
+
+1. 字形聯想。
+2. 部件拆解。
+3. 圖像記憶。
+4. 詞語連結。
+5. 生活情境記憶。
+
+如果漢字適合使用圖片教學，請提出具體圖片內容建議。
+如果漢字適合使用連續圖片或短影片，請說明原因。
+如果不適合使用圖像教學，也請說明更適合的教學方式。
+
+不可為了使用圖像而創造不合理的字形聯想。
+
+【八、漢字練習設計】
+
+請設計適合${level}學生的練習：
+
+第一部分：字形辨識
+設計3題選擇題。
+
+第二部分：部件與部首
+設計2題配對或判斷題。
+
+第三部分：詞語應用
+設計2題填空題。
+
+第四部分：句子應用
+設計1題造句題。
+
+每一題都必須提供：
+1. 題目。
+2. 正確答案。
+3. 解答說明。
+4. 對應的學習目標。
+
+題目難度應由簡單到稍有挑戰，不可超出學生程度。
+
+【九、學生錯誤診斷】
+
+請分析學生可能出現的漢字學習問題：
+
+1. 字形辨識錯誤。
+2. 部首或部件混淆。
+3. 筆畫遺漏。
+4. 筆順錯誤。
+5. 形近字混淆。
+6. 讀音錯誤。
+7. 詞義理解錯誤。
+8. 詞語使用不當。
+
+請針對每種問題提供：
+- 錯誤表現。
+- 可能原因。
+- 教師如何發現。
+- 補救教學方式。
+
+請清楚區分實際觀察到的錯誤與推測的原因。
+如果沒有學生實際作答資料，不可以宣稱已經診斷出學生真正的錯誤。
+
+【十、個別化補救教學】
+
+根據上述可能的學習困難，設計3項補救活動。
+
+每項活動包含：
+1. 活動名稱。
+2. 教學目標。
+3. 教師操作方式。
+4. 學生操作方式。
+5. 所需教材。
+6. 學習成效檢核。
+
+活動必須能實際在華語課堂中執行。
+
+【十一、完整教學流程】
+
+請依照${time}安排教學時間。
+
+教學流程包括：
+
+第一階段：漢字導入
+透過圖片、生活情境或問題引起學生興趣。
+
+第二階段：字形觀察
+引導學生觀察部首、部件及字形結構。
+
+第三階段：筆順示範
+說明筆畫、筆順及書寫方式。
+
+第四階段：詞語應用
+利用常見詞語及例句理解漢字。
+
+第五階段：互動練習
+透過辨字、配對、填空或造句進行練習。
+
+第六階段：學習檢核
+確認學生是否理解字形、字義及使用方式。
+
+請提供各階段時間、教師活動及學生任務。
+
+【十二、教師教材品質檢查】
+
+輸出前請確認：
+
+1. 漢字讀音是否正確。
+2. 注音及拼音是否正確。
+3. 繁體字形是否符合台灣使用習慣。
+4. 筆畫數及筆順是否有可靠依據。
+5. 部首與部件分析是否合理。
+6. 例詞是否自然常見。
+7. 例句是否符合學習者程度。
+8. 練習題與答案是否一致。
+9. 教學活動是否能在指定時間完成。
+10. 是否有未經證實的字源解釋。
+
+若無法確認資料，請明確標示「尚待查證」，不要假裝已經查證。
+
+【十三、最終輸出格式】
+
+請依照以下順序完整輸出：
+
 一、漢字基本資料
-二、字形與部件分析
-三、筆順與書寫說明
-四、常見詞語與例句
-五、漢字練習與答案
-六、教學流程與時間
-七、教師教學提醒
+二、漢字結構與部件分析
+三、筆畫與筆順教學
+四、形近字與易混淆字比較
+五、常見詞語與生活例句
+六、漢字記憶策略
+七、漢字練習與答案
+八、學生錯誤診斷
+九、個別化補救教學
+十、完整教學流程
+十一、教師教材品質檢查
 
-請使用${language}說明，內容必須符合${level}學生的理解能力，使用繁體中文標準字形。`;
+請使用${language}說明，內容符合${level}學生的理解能力，並以繁體中文標準字形為主。
+
+【開始執行】
+
+請根據教師提供的漢字及教學條件，產生一份完整、正確且能實際應用於華語課堂的漢字教學方案。
+`;
 
  document.getElementById("prompt").textContent=prompt;
  document.getElementById("result").style.display="block";
+ document.getElementById("status").textContent="提示詞已成功產生，可以複製到 ChatGPT 使用。";
 }
 
 function copyPrompt(){
  const text=document.getElementById("prompt").textContent;
+
+ if(!text){
+  alert("請先產生提示詞！");
+  return;
+ }
+
  if(navigator.clipboard && window.isSecureContext){
   navigator.clipboard.writeText(text)
-   .then(()=>alert("提示詞已複製！"))
+   .then(()=>{
+    document.getElementById("status").textContent="複製成功！可以貼到 ChatGPT 使用。";
+   })
    .catch(()=>fallbackCopy(text));
  }else{
   fallbackCopy(text);
@@ -211,16 +491,22 @@ function copyPrompt(){
 function fallbackCopy(text){
  const area=document.createElement("textarea");
  area.value=text;
+ area.style.position="fixed";
+ area.style.opacity="0";
  document.body.appendChild(area);
  area.select();
+
  try{
-  document.execCommand("copy");
-  alert("提示詞已複製！");
+  const success=document.execCommand("copy");
+  document.getElementById("status").textContent=
+   success ? "複製成功！可以貼到 ChatGPT 使用。" : "複製失敗，請手動選取文字複製。";
  }catch(e){
-  alert("複製失敗，請手動選取文字複製。");
+  document.getElementById("status").textContent="複製失敗，請手動選取文字複製。";
  }
+
  area.remove();
 }
 </script>
+
 </body>
 </html>
