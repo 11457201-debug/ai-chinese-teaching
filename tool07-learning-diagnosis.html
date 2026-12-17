@@ -5,216 +5,464 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TOOL 07｜AI 學習診斷與補救教學</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:30px 15px;
-  font-family:"Noto Sans TC",sans-serif;
-  background:#f3f6fa;
-  color:#263746;
+* {
+  box-sizing: border-box;
 }
-.container{
-  max-width:850px;
-  margin:auto;
-  background:white;
-  padding:30px;
-  border-radius:16px;
-  box-shadow:0 4px 18px #0000000d;
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: #f3f6fa;
+  color: #263746;
+  font-family: "Noto Sans TC", sans-serif;
 }
-h1{color:#193b50;margin-bottom:8px}
-.subtitle{color:#64748b;margin-bottom:25px}
-label{
-  display:block;
-  font-weight:bold;
-  margin:18px 0 7px;
+
+.container {
+  max-width: 850px;
+  margin: auto;
 }
-input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #cbd5e1;
-  border-radius:8px;
-  font-size:15px;
-  font-family:inherit;
+
+header {
+  background: #193b50;
+  color: white;
+  padding: 28px;
+  border-radius: 14px;
+  margin-bottom: 24px;
 }
-textarea{min-height:100px;resize:vertical}
-button{
-  border:0;
-  padding:13px 22px;
-  border-radius:8px;
-  font-size:16px;
-  cursor:pointer;
-  margin-top:18px;
+
+header h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
 }
-.primary{background:#193b50;color:white}
-.secondary{background:#e8eef3;color:#193b50}
-#result{
-  display:none;
-  margin-top:25px;
-  padding:18px;
-  background:#f5f8fb;
-  border-radius:10px;
+
+header p {
+  margin: 0;
+  line-height: 1.8;
+  color: #e3edf2;
 }
-#prompt{
-  white-space:pre-wrap;
-  line-height:1.8;
-  overflow-wrap:anywhere;
+
+.card {
+  background: white;
+  padding: 26px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
-.back{display:inline-block;margin-bottom:20px;color:#37647c}
+
+h2 {
+  color: #193b50;
+  font-size: 19px;
+  margin-top: 0;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd6df;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 13px 22px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+.generate {
+  background: #193b50;
+  color: white;
+}
+
+.copy {
+  background: #e4edf2;
+  color: #193b50;
+}
+
+button:hover {
+  opacity: 0.88;
+}
+
+#output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  background: #f7f9fb;
+  border: 1px solid #dce4ea;
+  border-radius: 8px;
+  padding: 18px;
+  min-height: 100px;
+}
+
+.note {
+  color: #647481;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.back {
+  display: inline-block;
+  color: #193b50;
+  text-decoration: none;
+  margin-bottom: 18px;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<a class="back" href="index.html">← 返回首頁</a>
+<a class="back" href="index.html">← 返回 AI 華語教師備課中心</a>
 
-<h1>TOOL 07｜AI 學習診斷與補救教學</h1>
-<p class="subtitle">分析學生的華語學習問題，找出錯誤原因，設計個別化補救教學。</p>
+<header>
+  <h1>TOOL 07｜AI 學習診斷與補救教學</h1>
+  <p>分析學生的作答內容與學習困難，找出錯誤原因，並自動設計個別化補救教學與成效檢核。</p>
+</header>
 
-<label>教學主題</label>
-<input id="topic" placeholder="例如：餐廳點餐、日常生活">
+<div class="card">
+<h2>一、基本教學資料</h2>
 
-<label>學習者程度</label>
+<div class="field">
+<label for="topic">教學主題 *</label>
+<input id="topic" placeholder="例如：把字句、結果補語、量詞使用">
+</div>
+
+<div class="field">
+<label for="level">學習者程度</label>
 <select id="level">
 <option>A1 初級</option>
 <option>A2 初級</option>
 <option>B1 中級</option>
-<option>B2 中級</option>
+<option>B2 中高級</option>
 <option>C1 高級</option>
 </select>
+</div>
 
-<label>評量類型</label>
-<select id="type">
-<option>生詞測驗</option>
+<div class="field">
+<label for="assessment">評量類型</label>
+<select id="assessment">
 <option>語法測驗</option>
+<option>詞彙測驗</option>
 <option>閱讀理解</option>
 <option>聽力理解</option>
 <option>口語表達</option>
+<option>寫作練習</option>
 <option>綜合評量</option>
 </select>
+</div>
+</div>
 
-<label>學生題目與作答內容</label>
-<textarea id="answers" placeholder="請貼上題目、學生答案，以及正確答案（如果知道的話）。"></textarea>
+<div class="card">
+<h2>二、學生作答與錯誤紀錄</h2>
 
-<label>學生主要錯誤或困難</label>
-<textarea id="problems" placeholder="例如：常常混淆「想」和「要」，不會使用完整句子。"></textarea>
+<div class="field">
+<label for="studentWork">學生題目與作答內容 *</label>
+<textarea id="studentWork" placeholder="請貼上題目、學生的答案，以及正確答案（如果有）。例如：
+題目：我昨天＿＿學校。
+學生答案：在
+正確答案：去"></textarea>
+</div>
 
-<label>希望補救的教學時間</label>
-<select id="time">
+<div class="field">
+<label for="difficulty">學生主要錯誤或學習困難</label>
+<textarea id="difficulty" placeholder="例如：學生常常混淆「在」和「去」，不知道兩者的使用差異。"></textarea>
+</div>
+</div>
+
+<div class="card">
+<h2>三、補救教學設定</h2>
+
+<div class="field">
+<label for="duration">補救教學時間</label>
+<select id="duration">
 <option>10 分鐘</option>
 <option>15 分鐘</option>
 <option>20 分鐘</option>
 <option>30 分鐘</option>
+<option>40 分鐘</option>
 </select>
+</div>
 
-<label>其他教學需求</label>
-<textarea id="extra" placeholder="例如：使用簡單中文、提供生活化例句、增加互動練習。"></textarea>
+<div class="field">
+<label for="extra">其他教學需求</label>
+<textarea id="extra" placeholder="例如：使用簡單中文解釋、搭配生活情境、適合外籍初級學生。"></textarea>
+</div>
+</div>
 
-<button class="primary" onclick="generatePrompt()">產生診斷提示詞</button>
+<div class="card">
+<h2>四、產生 AI 學習診斷提示詞</h2>
+<p class="note">填寫學生的題目與作答內容後，產生提示詞並複製到 ChatGPT，取得學習診斷與補救教學建議。</p>
 
-<div id="result">
-<h3>AI 學習診斷提示詞</h3>
-<div id="prompt"></div>
-<button class="secondary" onclick="copyPrompt()">複製提示詞</button>
+<button class="generate" onclick="generatePrompt()">產生診斷提示詞</button>
+<button class="copy" onclick="copyPrompt()">複製提示詞</button>
+
+<h2 style="margin-top:25px;">提示詞結果</h2>
+<div id="output">請先填寫上方資料，再按下「產生診斷提示詞」。</div>
+<p class="note" id="copyStatus"></p>
+</div>
+
+<div class="card">
+<h2>五、工具設計原則</h2>
+<p>本工具不只判斷學生答案正確或錯誤，而是進一步分析錯誤背後可能的語言知識問題，並根據學生的實際表現設計補救教學。</p>
+<p>補救教學應包含錯誤診斷、原因分析、教學目標、引導說明、練習活動與學習成效檢核，讓教師能依照學生的學習需求調整教學。</p>
 </div>
 
 </div>
 
 <script>
-function generatePrompt(){
- const topic=document.getElementById("topic").value.trim();
- const level=document.getElementById("level").value;
- const type=document.getElementById("type").value;
- const answers=document.getElementById("answers").value.trim();
- const problems=document.getElementById("problems").value.trim();
- const time=document.getElementById("time").value;
- const extra=document.getElementById("extra").value.trim();
+function generatePrompt() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const assessment = document.getElementById("assessment").value;
+  const studentWork = document.getElementById("studentWork").value.trim();
+  const difficulty = document.getElementById("difficulty").value.trim() || "請根據學生作答分析可能的學習困難";
+  const duration = document.getElementById("duration").value;
+  const extra = document.getElementById("extra").value.trim() || "無";
 
- if(!topic || !answers){
-  alert("請至少填寫教學主題，以及學生題目與作答內容！");
-  return;
- }
+  if (!topic) {
+    alert("請先輸入教學主題！");
+    document.getElementById("topic").focus();
+    return;
+  }
 
- const prompt=`【角色】
-你是一位專業的華語作為第二語言教師、語言評量專家及補救教學設計者。
+  if (!studentWork) {
+    alert("請輸入學生題目與作答內容！");
+    document.getElementById("studentWork").focus();
+    return;
+  }
 
-【教學資料】
+  const prompt = `
+【角色設定】
+你是一位專業的華語作為第二語言教師、語言測驗分析者及補救教學設計者。
+
+你的工作不是單純提供正確答案，而是根據學生的實際作答，分析學生的語言能力、錯誤類型與可能原因，並設計適合學生程度的個別化補救教學。
+
+【一、學生基本資料】
 教學主題：${topic}
 學習者程度：${level}
-評量類型：${type}
-學生題目與作答：
-${answers}
-學生主要錯誤或困難：
-${problems || "請根據學生作答自行分析"}
-補救教學時間：${time}
-其他需求：${extra || "無"}
+評量類型：${assessment}
+學生題目與作答內容：
+${studentWork}
 
-【任務一：學習診斷】
-1. 判斷學生答對與答錯的地方。
-2. 找出學生的具體錯誤。
-3. 分析可能的錯誤原因。
-4. 判斷學生可能尚未掌握的知識或能力。
-5. 區分偶發錯誤與可能持續出現的學習問題。
-6. 若資料不足，請明確指出，不要自行假設學生的能力。
+學生主要錯誤或學習困難：
+${difficulty}
 
-【任務二：補救教學設計】
-1. 根據診斷結果提出教學目標。
-2. 安排適合${level}學生的補救教學活動。
-3. 使用簡單、清楚的繁體中文。
-4. 提供生活化例句及教學說明。
-5. 教學活動總時間控制在${time}。
+補救教學時間：${duration}
+其他教學需求：${extra}
 
-【任務三：補救練習】
-1. 設計5題由簡單到困難的練習。
-2. 題型要符合${type}。
-3. 每題提供正確答案及簡單解析。
-4. 練習內容要針對學生實際出現的錯誤。
-5. 不要只重複原本的題目。
+【二、學習表現分析】
+請先逐題檢查學生的作答，並區分：
+1. 正確答案。
+2. 錯誤答案。
+3. 部分正確但表達不完整的答案。
+4. 無法根據現有資料判斷的答案。
 
-【任務四：學習成效檢核】
-1. 設計3題新的檢核題。
-2. 說明如何判斷學生是否真正理解。
-3. 提供教師後續教學建議。
+請不要自行假設學生沒有提供的作答內容，也不要將推測當成確定的學習問題。
 
-【輸出格式】
-一、學生學習診斷
-二、錯誤原因分析
-三、補救教學目標
-四、補救教學流程與時間
-五、5題補救練習與答案
-六、3題學習成效檢核
-七、教師後續建議
+【三、錯誤類型診斷】
+請依照學生的實際作答，判斷可能出現的問題：
+1. 詞彙理解錯誤。
+2. 詞語搭配不當。
+3. 語法結構錯誤。
+4. 語序錯誤。
+5. 語意理解錯誤。
+6. 語用情境不適當。
+7. 閱讀或聽力理解困難。
+8. 句子組織與表達不完整。
 
-請以專業華語教師的角度進行分析，所有練習必須符合學生程度。`;
+每個錯誤都必須列出學生原本的答案、正確或建議答案，以及判斷理由。
 
- document.getElementById("prompt").textContent=prompt;
- document.getElementById("result").style.display="block";
+如果資料不足，請明確標示「需要更多資料確認」，不可直接認定學生的錯誤原因。
+
+【四、錯誤原因分析】
+請進一步分析學生可能為什麼會犯錯，例如：
+- 尚未理解語法規則。
+- 混淆兩個相似詞語。
+- 不熟悉詞語搭配。
+- 將母語的表達方式直接套用到華語。
+- 不理解句子的語意或使用情境。
+- 缺乏足夠的練習。
+
+請區分「觀察到的錯誤」與「推測的錯誤原因」，並說明判斷依據。
+
+【五、學習診斷結果】
+請整理成表格，包含：
+1. 學習項目。
+2. 學生目前表現。
+3. 主要錯誤。
+4. 可能原因。
+5. 優先補救程度。
+
+並將問題分為：
+- 優先處理：已影響基本理解或溝通。
+- 需要加強：尚未穩定掌握。
+- 持續練習：已具備基礎但仍需熟練。
+
+【六、補救教學目標】
+根據診斷結果，設計 2 至 3 個具體學習目標。
+
+目標必須：
+1. 符合學生目前程度。
+2. 對應實際發現的錯誤。
+3. 可以透過練習觀察是否達成。
+4. 不要安排與學生問題無關的內容。
+
+【七、補救教學流程】
+請依照指定時間 ${duration} 安排教學流程。
+
+教學流程包括：
+
+第一階段：錯誤引導
+呈現學生常見錯誤，讓學生觀察並思考。
+
+第二階段：概念重新教學
+使用簡單、清楚的語言重新解釋相關詞彙或語法。
+
+第三階段：對比例句
+提供正確與錯誤例句，說明兩者差異。
+
+第四階段：引導練習
+從簡單題目開始，逐步增加難度。
+
+第五階段：生活應用
+設計生活情境，讓學生實際使用學習內容。
+
+請列出各階段的教學時間、教師引導方式及學生任務。
+
+【八、個別化補救練習】
+請設計 5 題練習題，題型應符合學生的錯誤類型。
+
+題目可以包含：
+1. 選擇題。
+2. 填空題。
+3. 改錯題。
+4. 句子重組。
+5. 情境造句。
+
+每一題都要提供：
+- 題目。
+- 正確答案。
+- 解題說明。
+- 對應的學習目標。
+
+題目難度應由簡單到稍有挑戰，不可突然超出學生程度。
+
+【九、學習成效檢核】
+另外設計 3 題新的檢核題。
+
+要求：
+1. 不要直接複製前面的練習題。
+2. 檢查學生是否真正理解概念。
+3. 題目必須對應原本診斷出的問題。
+4. 提供正確答案與判斷標準。
+
+請說明學生答對多少題，可視為初步達成補救目標；此標準應視題目難度合理設定。
+
+【十、教師後續教學建議】
+請提供：
+1. 教師最需要注意的學習問題。
+2. 下一堂課適合複習的內容。
+3. 可以延伸的生活情境。
+4. 適合的課堂互動活動。
+5. 如果學生仍然答錯，下一步應如何調整教學。
+
+【十一、教學品質檢查】
+輸出前請確認：
+1. 診斷內容有學生作答作為證據。
+2. 沒有將推測當成事實。
+3. 補救教學確實對應學生的錯誤。
+4. 例句自然且符合華語使用習慣。
+5. 練習難度符合學習者程度。
+6. 練習題與答案一致。
+7. 教學時間安排合理。
+8. 成效檢核能測量原本的學習問題。
+
+若涉及 TBCL 等級對應，沒有可靠依據時請標示「尚待查證」，不可假裝已經查證官方資料。
+
+【十二、最終輸出格式】
+請依照以下順序輸出：
+
+一、學生學習表現摘要
+二、錯誤類型診斷表
+三、錯誤原因分析
+四、補救教學目標
+五、補救教學流程與時間分配
+六、5 題個別化補救練習及答案
+七、3 題學習成效檢核及答案
+八、教師後續教學建議
+
+請使用繁體中文及台灣華語，說明要清楚、具體，避免過度艱深的專業術語。
+
+【開始執行】
+請根據以上資料進行完整診斷與補救教學設計，不要只給一般性的教學建議。
+`;
+
+  document.getElementById("output").textContent = prompt;
+  document.getElementById("copyStatus").textContent = "診斷提示詞已產生，可以複製到 ChatGPT 使用。";
 }
 
-function copyPrompt(){
- const text=document.getElementById("prompt").textContent;
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text)
-   .then(()=>alert("提示詞已複製！"))
-   .catch(()=>fallbackCopy(text));
- }else{
-  fallbackCopy(text);
- }
+function copyPrompt() {
+  const output = document.getElementById("output").textContent;
+
+  if (!output || output.includes("請先填寫上方資料")) {
+    alert("請先產生診斷提示詞！");
+    return;
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(output)
+      .then(() => {
+        document.getElementById("copyStatus").textContent = "複製成功！可以貼到 ChatGPT 使用。";
+      })
+      .catch(() => fallbackCopy(output));
+  } else {
+    fallbackCopy(output);
+  }
 }
 
-function fallbackCopy(text){
- const area=document.createElement("textarea");
- area.value=text;
- document.body.appendChild(area);
- area.select();
- try{
-  document.execCommand("copy");
-  alert("提示詞已複製！");
- }catch(e){
-  alert("複製失敗，請手動選取文字複製。");
- }
- area.remove();
+function fallbackCopy(text) {
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    const success = document.execCommand("copy");
+    document.getElementById("copyStatus").textContent =
+      success ? "複製成功！可以貼到 ChatGPT 使用。" : "複製失敗，請手動選取提示詞複製。";
+  } catch (error) {
+    document.getElementById("copyStatus").textContent = "複製失敗，請手動選取提示詞複製。";
+  }
+
+  document.body.removeChild(textarea);
 }
 </script>
+
 </body>
 </html>
